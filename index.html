@@ -44,8 +44,8 @@ button, a { font-family: inherit; }
 .modi-blank { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(100% 80% at 80% 0%, #1d4fd8, #06143f); }
 .modi-mark { font-size: 40px; font-weight: 700; color: rgba(255,255,255,.9); }
 .modi-play { position: absolute; inset-inline-end: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; background: rgba(6,20,63,.78); color: #fff; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-.modi-thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: transparent; opacity: 0; transition: opacity .25s; z-index: 1; }
-.modi-thumb iframe.modi-frame-on { opacity: 1; background: #000; }
+.modi-thumb video.modi-video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #000; z-index: 1; object-fit: contain; }
+.modi-fallback { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; background: rgba(6,20,63,.92); color: #fff; font-size: 14px; line-height: 24px; font-weight: 600; text-decoration: underline; }
 .modi-close { position: absolute; top: 8px; left: 8px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(6,20,63,.78); color: #fff; font-size: 16px; line-height: 1; display: none; align-items: center; justify-content: center; cursor: pointer; }
 .modi-thumb.modi-has-player .modi-close { display: flex; }
 .modi-thumb.modi-has-player .modi-play { display: none; }
@@ -68,7 +68,7 @@ const DATA = {"clips": [{"g": "pro_machines", "id": "16kcuqOHA0EB-JpUNNwhipZPuQZ
 const clips = DATA.clips;
 const sections = DATA.sections;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const drivePreview = (id) => `https://drive.google.com/file/d/${id}/preview`;
+const driveStream = (id) => `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
 const driveThumb = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w800`;
 const count = (key) => clips.filter((c) => c.g === key || c.g.startsWith(key + '_')).length;
 
@@ -134,33 +134,46 @@ app.innerHTML = `
   <p class="modi-closing">اضغط ▶ على أي عمل واتفرج عليه في مكانه، من غير ما تسيب الصفحة. الأقسام مرتبة زي مجلد أعمال MODiesign.</p>
 `;
 
-// One-tap in-card playback: the Drive player iframe sits on top of the thumbnail,
-// lazy-loaded as tiles approach the viewport, so the first tap on a visible card
-// lands on Drive's own play control. sandbox blocks the player escaping to a
-// Drive page/app on real mobile browsers.
+// One-tap in-card playback: a native video element streams the clip straight
+// from its Drive file (confirmed working on the owner's phone). No iframe, so
+// nothing can escape to a Drive page. Lazy-mounted as tiles approach the
+// viewport with preload="none", so no data loads until the visitor presses play.
+// If the stream is blocked on some client, the card shows an explicit
+// open-on-Drive link instead of any silent fallback.
 function mountPlayer(tile) {
   const thumb = tile.querySelector('.modi-thumb');
-  if (!thumb || thumb.querySelector('iframe')) return;
+  if (!thumb || thumb.querySelector('video')) return;
   const c = clips.find((x) => x.id === tile.dataset.id);
   if (!c) return;
-  const f = document.createElement('iframe');
-  f.src = drivePreview(c.id);
-  f.loading = 'lazy';
-  f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation-mode');
-  f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
-  f.allowFullscreen = true;
-  f.title = c.n;
-  f.addEventListener('load', () => {
-    // show the player only once Drive's UI is actually up
-    setTimeout(() => { f.classList.add('modi-frame-on'); thumb.classList.add('modi-has-player'); }, 1200);
+  const v = document.createElement('video');
+  v.className = 'modi-video';
+  v.controls = true;
+  v.setAttribute('playsinline', '');
+  v.setAttribute('webkit-playsinline', '');
+  v.preload = 'none';
+  const img = thumb.querySelector('img');
+  if (img && img.src) v.poster = img.src;
+  v.src = driveStream(c.id);
+  v.addEventListener('error', () => {
+    if (v.error && thumb.querySelector('.modi-fallback')) return;
+    const a = document.createElement('a');
+    a.className = 'modi-fallback';
+    a.href = 'https://drive.google.com/file/d/' + c.id + '/view';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.innerHTML = 'التشغيل المباشر متعذر على هذا المتصفح<br>اضغط هنا للمشاهدة على Drive';
+    thumb.appendChild(a);
   });
-  thumb.appendChild(f);
+  thumb.appendChild(v);
+  thumb.classList.add('modi-has-player');
 }
 
 function resetTile(tile) {
   const thumb = tile.querySelector('.modi-thumb');
   if (!thumb) return;
-  thumb.querySelector('iframe')?.remove();
+  const v = thumb.querySelector('video');
+  if (v) { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }
+  thumb.querySelector('.modi-fallback')?.remove();
   thumb.classList.remove('modi-has-player');
 }
 
