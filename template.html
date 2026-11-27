@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MODiesign — AI Video Editing & Design</title>
+<style>
+@font-face { font-family: 'Cairo'; src: url('./fonts/Cairo.ttf') format('truetype'); font-weight: 200 1000; font-style: normal; font-display: swap; }
+:root { --page:#f5f6fa; --ink:#0e1330; --ink2:#4a5068; --hairline:#e3e6f0; --blue:#0b2a8a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--page); color: var(--ink); font-family: 'Cairo', system-ui, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 16px 14px 48px; }
+button, a { font-family: inherit; }
+/* hero */
+.modi-hero { position: relative; overflow: hidden; border-radius: 20px; padding: 28px 22px 24px; color: #fff; text-align: center;
+  background: radial-gradient(120% 90% at 85% 0%, #1d4fd8 0%, #0b2a8a 45%, #06143f 100%); margin-bottom: 8px; }
+.modi-logo { width: 96px; height: 96px; border-radius: 50%; display: block; margin: 0 auto 14px; box-shadow: 0 0 0 3px rgba(255,255,255,.18); }
+.modi-eyebrow { font-size: 11px; letter-spacing: .14em; opacity: .8; }
+.modi-title { margin: 6px 0 4px; font-size: 44px; line-height: 1.05; letter-spacing: -.02em; font-weight: 700; color: #fff; }
+.modi-tag { margin: 0; font-size: 20px; font-weight: 700; color: #fff; }
+.modi-lead { margin: 10px auto 0; max-width: 520px; font-size: 14px; line-height: 24px; font-weight: 500; color: rgba(255,255,255,.88); }
+.modi-motto { margin-top: 14px; font-size: 13px; letter-spacing: .08em; color: #8fb2ff; font-weight: 600; }
+.modi-cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+.modi-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #fff; color: #0b2a8a; font-weight: 600; text-decoration: none; font-size: 15px; }
+.modi-btn-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.55); }
+.modi-stats { display: flex; gap: 20px; justify-content: center; margin-top: 18px; font-size: 13px; color: rgba(255,255,255,.75); }
+.modi-stats b { color: #fff; font-size: 16px; }
+/* sections */
+.modi-part { margin-top: 30px; }
+.modi-part-head { margin: 0 0 4px; font-size: 24px; font-weight: 700; }
+.modi-part-note { margin: 0 0 14px; font-size: 14px; color: var(--ink2); }
+.modi-block { margin-top: 22px; }
+.modi-h3 { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--hairline); font-size: 17px; font-weight: 600; }
+.modi-count { font-size: 12px; font-weight: 600; color: #0b2a8a; background: #e8eeff; border-radius: 999px; padding: 2px 10px; }
+.modi-sub { margin-top: 16px; }
+.modi-h4 { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--ink2); }
+.modi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+/* tiles */
+.modi-tile { display: block; text-decoration: none; color: var(--ink); }
+.modi-thumb { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: #0b1b4d; cursor: pointer; }
+.modi-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
+.modi-tile:hover .modi-thumb img { transform: scale(1.04); }
+.modi-blank { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(100% 80% at 80% 0%, #1d4fd8, #06143f); }
+.modi-mark { font-size: 40px; font-weight: 700; color: rgba(255,255,255,.9); }
+.modi-play { position: absolute; inset-inline-end: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; background: rgba(6,20,63,.78); color: #fff; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.modi-thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #000; }
+.modi-thumb.modi-playing { cursor: default; }
+.modi-name { display: block; margin-top: 8px; font-size: 13px; line-height: 18px; font-weight: 600; overflow-wrap: anywhere; text-align: start; }
+.modi-more { margin-top: 14px; width: 100%; min-height: 44px; border-radius: 12px; border: 1px solid var(--hairline); background: #fff; color: #0b2a8a; font-weight: 600; font-size: 14px; cursor: pointer; }
+.modi-more:hover { background: #f1f4ff; }
+/* contact */
+.modi-contact { margin-top: 34px; border-radius: 20px; padding: 24px 20px; text-align: center; color: #fff; background: linear-gradient(135deg, #0b2a8a, #06143f); }
+.modi-h2 { margin: 0 0 6px; font-size: 22px; color: #fff; }
+.modi-contact p { margin: 0; font-size: 14px; color: rgba(255,255,255,.85); }
+.modi-closing { margin-top: 18px; font-size: 13px; color: var(--ink2); text-align: center; line-height: 22px; }
+@media (min-width: 640px) { .modi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .modi-title { font-size: 60px; } .modi-hero { padding: 40px 32px 32px; } }
+@media (min-width: 960px) { .modi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const DATA = /*__DATA__*/;
+const clips = DATA.clips;
+const sections = DATA.sections;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const drivePreview = (id) => `https://drive.google.com/file/d/${id}/preview`;
+const driveThumb = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w800`;
+const count = (key) => clips.filter((c) => c.g === key || c.g.startsWith(key + '_')).length;
+
+function tileHTML(c) {
+  const thumb = c.t
+    ? `<img src="photos/${c.t}.jpg" alt="${esc(c.n)}" loading="lazy">`
+    : `<img src="${driveThumb(c.id)}" alt="${esc(c.n)}" loading="lazy" onerror="this.outerHTML='<span class=&quot;modi-blank&quot;><span class=&quot;modi-mark&quot;>M</span></span>'">`;
+  return `<div class="modi-tile" data-id="${c.id}">
+    <span class="modi-thumb" role="button" tabindex="0" aria-label="تشغيل ${esc(c.n)}">
+      ${thumb}
+      <span class="modi-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span>
+    </span>
+    <span class="modi-name">${esc(c.n)}</span>
+  </div>`;
+}
+
+function gridHTML(list, limit) {
+  const more = list.length > limit
+    ? `<button type="button" class="modi-more" data-more>عرض كل الأعمال (${list.length})</button>` : '';
+  const shown = list.map((c, i) => ({ c, hidden: i >= limit }));
+  return `<div class="modi-gridwrap">
+    <div class="modi-grid">${shown.map(({ c, hidden }) => hidden ? tileHTML(c).replace('class="modi-tile"', 'class="modi-tile" hidden') : tileHTML(c)).join('')}</div>
+    ${more}
+  </div>`;
+}
+
+function blockHTML(s) {
+  const direct = clips.filter((c) => c.g === s.key);
+  const subs = (s.subs || []).map((sub) =>
+    `<div class="modi-sub"><h4 class="modi-h4">${esc(sub.title)} (${count(sub.key)})</h4>${gridHTML(clips.filter((c) => c.g === sub.key), 8)}</div>`).join('');
+  return `<section class="modi-block">
+    <h3 class="modi-h3"><span>${esc(s.title)}</span><span class="modi-count" dir="ltr">${count(s.key)}</span></h3>
+    ${direct.length ? gridHTML(direct, 8) : ''}
+    ${subs}
+  </section>`;
+}
+
+const phones = [{ show: '01220765248', tel: '+201220765248' }, { show: '01007778660', tel: '+201007778660' }];
+const ctaHTML = `<div class="modi-cta" dir="ltr">
+  ${phones.map((p) => `<a class="modi-btn" href="tel:${p.tel}">${p.show}</a>`).join('')}
+  <a class="modi-btn modi-btn-ghost" href="https://www.facebook.com/people/MODiesign/61590800747839/" target="_blank" rel="noopener noreferrer">Facebook page</a>
+</div>`;
+
+const app = document.getElementById('app');
+app.innerHTML = `
+  <div class="modi-hero">
+    <img class="modi-logo" src="photos/logo.jpg" alt="MODiesign logo">
+    <div class="modi-eyebrow" dir="ltr">AI-POWERED VIDEO EDITING &amp; DESIGN STUDIO</div>
+    <h1 class="modi-title" dir="ltr">MODiesign</h1>
+    <p class="modi-tag">نصمم أفكارك، نصنع تأثيرك</p>
+    <p class="modi-lead">بنحوّل فكرتك لفيديو وتصميم يشدّ العين ويخلّي براندك يتميّز، بالـAI ولمسة إبداع بشرية حقيقية.</p>
+    <div class="modi-motto" dir="ltr">Edit. Design. AI. Impact.</div>
+    ${ctaHTML}
+    <div class="modi-stats"><span><b>${clips.length}</b> عمل</span><span><b>${sections.reduce((n, p) => n + p.items.length, 0)}</b> تصنيفات</span></div>
+  </div>
+  ${sections.map((p) => `<div class="modi-part"><h2 class="modi-part-head">${esc(p.part)}</h2><p class="modi-part-note">${esc(p.partNote)}</p>${p.items.map(blockHTML).join('')}</div>`).join('')}
+  <div class="modi-contact">
+    <h2 class="modi-h2">جاهز تبدأ مشروعك؟</h2>
+    <p>ابعتلنا فكرتك أو لقطاتك الخام، ونرجعلك بتصور واضح لشكل الفيديو.</p>
+    ${ctaHTML}
+  </div>
+  <p class="modi-closing">اضغط على أي عمل للمشاهدة مباشرة هنا في الصفحة. الأقسام مرتبة زي مجلد أعمال MODiesign.</p>
+`;
+
+function playTile(tile) {
+  if (tile.dataset.loaded) return;
+  const thumb = tile.querySelector('.modi-thumb');
+  const c = clips.find((x) => x.id === tile.dataset.id);
+  if (!c || !thumb) return;
+  if (c.r) thumb.style.aspectRatio = String(c.r);
+  const f = document.createElement('iframe');
+  f.src = drivePreview(c.id);
+  f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+  f.allowFullscreen = true;
+  f.title = c.n;
+  thumb.classList.add('modi-playing');
+  const badge = thumb.querySelector('.modi-play');
+  if (badge) badge.style.display = 'none';
+  thumb.appendChild(f);
+  tile.dataset.loaded = '1';
+  f.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+function resetTile(tile) {
+  if (!tile.dataset.loaded) return;
+  const thumb = tile.querySelector('.modi-thumb');
+  thumb.querySelector('iframe')?.remove();
+  thumb.classList.remove('modi-playing');
+  thumb.style.aspectRatio = '';
+  const badge = thumb.querySelector('.modi-play');
+  if (badge) badge.style.display = '';
+  delete tile.dataset.loaded;
+}
+
+app.addEventListener('click', (e) => {
+  const more = e.target.closest('[data-more]');
+  if (more) {
+    if (!more.dataset.label) more.dataset.label = more.textContent;
+    const wrap = more.closest('.modi-gridwrap');
+    const tiles = [...wrap.querySelectorAll('.modi-tile[hidden]')];
+    if (tiles.length) { tiles.forEach((t) => t.removeAttribute('hidden')); more.textContent = 'عرض أقل'; }
+    else { [...wrap.querySelectorAll('.modi-tile')].slice(8).forEach((t) => { resetTile(t); t.setAttribute('hidden', ''); }); more.textContent = more.dataset.label; }
+    return;
+  }
+  const thumb = e.target.closest('.modi-thumb');
+  if (thumb) playTile(thumb.closest('.modi-tile'));
+});
+app.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    const thumb = e.target.closest('.modi-thumb');
+    if (thumb) { e.preventDefault(); playTile(thumb.closest('.modi-tile')); }
+  }
+});
+
+// test hook: ?play=<driveId> auto-loads one player
+const q = new URLSearchParams(location.search).get('play');
+if (q) { const t = document.querySelector(`.modi-tile[data-id="${q}"]`); if (t) { t.removeAttribute('hidden'); playTile(t); } }
+</script>
+</body>
+</html>

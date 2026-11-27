@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MODiesign — AI Video Editing & Design</title>
+<style>
+@font-face { font-family: 'Cairo'; src: url('./fonts/Cairo.ttf') format('truetype'); font-weight: 200 1000; font-style: normal; font-display: swap; }
+:root { --page:#f5f6fa; --ink:#0e1330; --ink2:#4a5068; --hairline:#e3e6f0; --blue:#0b2a8a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--page); color: var(--ink); font-family: 'Cairo', system-ui, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 16px 14px 48px; }
+button, a { font-family: inherit; }
+/* hero */
+.modi-hero { position: relative; overflow: hidden; border-radius: 20px; padding: 28px 22px 24px; color: #fff; text-align: center;
+  background: radial-gradient(120% 90% at 85% 0%, #1d4fd8 0%, #0b2a8a 45%, #06143f 100%); margin-bottom: 8px; }
+.modi-logo { width: 96px; height: 96px; border-radius: 50%; display: block; margin: 0 auto 14px; box-shadow: 0 0 0 3px rgba(255,255,255,.18); }
+.modi-eyebrow { font-size: 11px; letter-spacing: .14em; opacity: .8; }
+.modi-title { margin: 6px 0 4px; font-size: 44px; line-height: 1.05; letter-spacing: -.02em; font-weight: 700; color: #fff; }
+.modi-tag { margin: 0; font-size: 20px; font-weight: 700; color: #fff; }
+.modi-lead { margin: 10px auto 0; max-width: 520px; font-size: 14px; line-height: 24px; font-weight: 500; color: rgba(255,255,255,.88); }
+.modi-motto { margin-top: 14px; font-size: 13px; letter-spacing: .08em; color: #8fb2ff; font-weight: 600; }
+.modi-cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+.modi-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #fff; color: #0b2a8a; font-weight: 600; text-decoration: none; font-size: 15px; }
+.modi-btn-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.55); }
+.modi-stats { display: flex; gap: 20px; justify-content: center; margin-top: 18px; font-size: 13px; color: rgba(255,255,255,.75); }
+.modi-stats b { color: #fff; font-size: 16px; }
+/* sections */
+.modi-part { margin-top: 30px; }
+.modi-part-head { margin: 0 0 4px; font-size: 24px; font-weight: 700; }
+.modi-part-note { margin: 0 0 14px; font-size: 14px; color: var(--ink2); }
+.modi-block { margin-top: 22px; }
+.modi-h3 { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--hairline); font-size: 17px; font-weight: 600; }
+.modi-count { font-size: 12px; font-weight: 600; color: #0b2a8a; background: #e8eeff; border-radius: 999px; padding: 2px 10px; }
+.modi-sub { margin-top: 16px; }
+.modi-h4 { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--ink2); }
+.modi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+/* tiles */
+.modi-tile { display: block; text-decoration: none; color: var(--ink); }
+.modi-thumb { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: #0b1b4d; cursor: pointer; }
+.modi-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
+.modi-tile:hover .modi-thumb img { transform: scale(1.04); }
+.modi-blank { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(100% 80% at 80% 0%, #1d4fd8, #06143f); }
+.modi-mark { font-size: 40px; font-weight: 700; color: rgba(255,255,255,.9); }
+.modi-play { position: absolute; inset-inline-end: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; background: rgba(6,20,63,.78); color: #fff; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.modi-thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #000; }
+.modi-thumb.modi-playing { cursor: default; }
+.modi-name { display: block; margin-top: 8px; font-size: 13px; line-height: 18px; font-weight: 600; overflow-wrap: anywhere; text-align: start; }
+.modi-more { margin-top: 14px; width: 100%; min-height: 44px; border-radius: 12px; border: 1px solid var(--hairline); background: #fff; color: #0b2a8a; font-weight: 600; font-size: 14px; cursor: pointer; }
+.modi-more:hover { background: #f1f4ff; }
+/* contact */
+.modi-contact { margin-top: 34px; border-radius: 20px; padding: 24px 20px; text-align: center; color: #fff; background: linear-gradient(135deg, #0b2a8a, #06143f); }
+.modi-h2 { margin: 0 0 6px; font-size: 22px; color: #fff; }
+.modi-contact p { margin: 0; font-size: 14px; color: rgba(255,255,255,.85); }
+.modi-closing { margin-top: 18px; font-size: 13px; color: var(--ink2); text-align: center; line-height: 22px; }
+@media (min-width: 640px) { .modi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .modi-title { font-size: 60px; } .modi-hero { padding: 40px 32px 32px; } }
+@media (min-width: 960px) { .modi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const DATA = {"clips": [{"g": "pro_machines", "id": "16kcuqOHA0EB-JpUNNwhipZPuQZIPR6qZ", "n": "Top-Laser-Cabin", "t": "t0", "r": 0.562}, {"g": "pro_machines", "id": "1c_PTrEVNq3TK7clKLaN9Sf1F3dQt-nEU", "n": "Top-Laser-CNCRouter-v1", "t": "t1", "r": 0.562}, {"g": "pro_machines", "id": "198PVlJeF-1r10Qz6gwpAdETtkdyTMQpi", "n": "Top-Laser-CO2-v2", "t": "t2", "r": 0.562}, {"g": "pro_machines", "id": "1y8fT4RBQ9mOJrHxf2vvvgc6Td1HLjsAB", "n": "Top-Laser-CutPlotter-v1", "t": "t3", "r": 0.562}, {"g": "pro_machines", "id": "1X6VhKZiq2Nhzcme1kuyEPNrufQgiUHdJ", "n": "Top-Laser-DTFPrinter-v1", "t": "t4", "r": 0.562}, {"g": "pro_machines", "id": "1pVpbEQzp8oBD1GcVp1ab8cedP5QWBQGm", "n": "Top-Laser-EdgeBanding-v1", "t": "t5", "r": 0.562}, {"g": "pro_machines", "id": "1rxXn3ELZgo2ouHKrExG7CnriIwIICPm7", "n": "Top-Laser-FiberCut-v1", "t": "t6", "r": 0.562}, {"g": "pro_machines", "id": "1iQk-kHGcO6sDpcmKcuQHmGv_L3wk4KQc", "n": "Top-Laser-GalvoCO2-v1", "t": "t7", "r": 0.562}, {"g": "pro_machines", "id": "13d_nleM1tkb4smEP4X_PKwRX0LJWqwXm", "n": "Top-Laser-GantryPlasma-v1", "t": "t8", "r": 0.562}, {"g": "pro_machines", "id": "1372rak9_nMGoyQOiJyGOM-FHAvSAENLz", "n": "Top-Laser-HeatPress-v1", "t": "t9", "r": 0.562}, {"g": "pro_machines", "id": "1VGHeAdwnLnOdUvLpVHHyuCb3ESR8xg8u", "n": "Top-Laser-HydraulicPressBrake-v1", "t": "t10", "r": 0.562}, {"g": "pro_machines", "id": "1O9B9PSoDR2PlsSbnrrL-NM_ih7jwUprn", "n": "Top-Laser-HydraulicShear-v1", "t": "t11", "r": 0.562}, {"g": "pro_machines", "id": "1J91l5RFJvblNRim8xCGGOVdX26jz3ti5", "n": "Top-Laser-JewelryWelder-v1", "t": "t12", "r": 0.562}, {"g": "pro_machines", "id": "1JNo0l_qFGzwAqCFfDwy3hBe-DeSvUIxS", "n": "Top-Laser-KnifeCutter-v1", "t": "t13", "r": 0.562}, {"g": "pro_machines", "id": "1BGVmu9tJIWuq_IkKIfZsu34hAHNbvjx5", "n": "Top-Laser-LetterBending-v1", "t": "t14", "r": 0.562}, {"g": "pro_machines", "id": "1WXnzKTe9SCy5TklIvRMFrwKabDOFh3MH", "n": "Top-Laser-LetterWelder-v2", "t": "t15", "r": 0.562}, {"g": "pro_machines", "id": "1xZzrMEvI37C4n1AfH-Ktk4fS_eHl-ksg", "n": "Top-Laser-Marker-v1", "t": "t16", "r": 0.562}, {"g": "pro_machines", "id": "1wVyj-7o7pYZGZbwfVxMmDXXfF5dJlF45", "n": "Top-Laser-MOPA-v1", "t": "t17", "r": 0.562}, {"g": "pro_machines", "id": "1VvhHkz7w8KWW2MUVwYwGhgm3UyBNhKDO", "n": "Top-Laser-OrbitalPipeWelder-v1", "t": "t18", "r": 0.562}, {"g": "pro_machines", "id": "1evitBiPg1pbHKNjwkivVEn_YI1cUD_YB", "n": "Top-Laser-PanelSaw-v1", "t": "t19", "r": 0.562}, {"g": "pro_machines", "id": "1_1ZTKzwz-qwOrBT3S2S_jA7TY5YK68KJ", "n": "Top-Laser-Part22-LGK-v2", "t": "t20", "r": 0.562}, {"g": "pro_machines", "id": "1zf99ENJNsKzqqUNxspHnEQKNk1zh-lDM", "n": "Top-Laser-Part23-THC-v1", "t": "t21", "r": 0.562}, {"g": "pro_machines", "id": "1kLP-FMymW2wn6iNnxKXYkE_dNHiy7cLo", "n": "Top-Laser-Plasma-1530", "t": "t22", "r": 0.562}, {"g": "pro_machines", "id": "1JjgTh_VY88c3ATxyQ2lVIF7Dggl_wFkW", "n": "Top-Laser-PortableFiber-v1", "t": "t23", "r": 0.562}, {"g": "pro_machines", "id": "1CEXQN04vHILDwBtMj7xCOdbB4w5fy5a6", "n": "Top-Laser-PortablePlasma-v1", "t": "t24", "r": 0.562}, {"g": "pro_machines", "id": "1AhM3Ly4y6W6vTFRwpZjINYjpUFJf3sNU", "n": "Top-Laser-RollPrinter-v2", "t": "t25", "r": 0.562}, {"g": "pro_machines", "id": "1gtSaxIgjcn2kiI7rhPg45qxZkWd-ARrU", "n": "Top-Laser-UVFiber-v1", "t": "t26", "r": 0.562}, {"g": "pro_machines", "id": "1WMfqjODGx6lgZwFrdtljAr4fuyvkB3Na", "n": "Top-Laser-VacuumPress-v1", "t": "t27", "r": 0.562}, {"g": "pro_machines", "id": "1m7rSMwcPhtA4oSosdgmCmVlFjeEfcJKM", "n": "Top-Laser-Welder4in1-v1", "t": "t28", "r": 0.562}, {"g": "pro_machines", "id": "1h3fS0JlGiPCndEKV3DT5fRtjJ5NEo15V", "n": "TopLaser-Website-Showcase-HD-3D", "t": "t29", "r": 1.773}, {"g": "pro_LONG", "id": "1RK-BlhzTC9tHoAl3i5xErXZF9eNI3--y", "n": "أزاى اخلي الكلب كا يشدش", "t": "t30", "r": 0.562}, {"g": "pro_LONG", "id": "1B-CvnomFj8PQU-xzlkukrRKeSmu8QzCE", "n": "التواصل مع الكلب", "t": "t31", "r": 0.562}, {"g": "pro_LONG", "id": "1t6oCa1XCaLG4a72B_IpY_wpI4_R4Vcm4", "n": "الكلب بيشوف في الضلمة", "t": "t32", "r": 1.773}, {"g": "pro_LONG", "id": "1KVAJOYsUiHPF8nSDftvArRgfdYeYfn0J", "n": "المسابقة", "t": "t33", "r": 0.562}, {"g": "pro_Montag", "id": "1CGDcGstx1aarbl751ZYVROgmBDM8WeY5", "n": "اتعلمت ايه", "t": "t34", "r": 0.562}, {"g": "pro_Montag", "id": "1zpYvEN6gAT96rHJ64tjUQjpLumiwkAbG", "n": "اعلان البنط", "t": "t35", "r": 0.562}, {"g": "pro_Montag", "id": "1js62Rox6YTlhszcBwle68WHByijaVUJI", "n": "تسليمات الدمام", "t": "t36", "r": 0.562}, {"g": "pro_Montag", "id": "1KCWLaQPLCKTRlVw6TXimn_reMxjyFNmL", "n": "تسليمات السعودية", "t": "t37", "r": 0.562}, {"g": "pro_Montag", "id": "12TIzjZjCYpR0E6t1c99J6qBlZ7ffvlcp", "n": "فرع الرياض", "t": "t38", "r": 0.562}, {"g": "pro_Montag", "id": "1-1CUfrrEMsJ16InpJ-k81t8AlfNlbQLI", "n": "Hssein El hajj Ai", "t": "t39", "r": 0.562}, {"g": "pro_Montag", "id": "1d-cTAW1rJk93kOPtSeoTTOwGZcueDvPm", "n": "Hssein Kanso Ai ..", "t": "t40", "r": 0.562}, {"g": "pro_Montag", "id": "10FgQZQLra2RJtGzuqaGyLK9WfG4owvwK", "n": "Hssein Kanso Ai", "t": "t41", "r": 0.562}, {"g": "pro_Montag", "id": "1COB2R3-oK8ab_tbib6oLxOQdI9ccaCXP", "n": "Nadim Ai..", "t": "t42", "r": 0.562}, {"g": "pro_Montag", "id": "1WawWuCPUPZOTymbgvT9q3AOjKyCbuahd", "n": "Nadim Ai", "t": "t43", "r": 0.562}, {"g": "pro_Short", "id": "1Wk5RlllatCJ5uoxdwlF4q-zAZw15KVnL", "n": "الحمل - خليجي", "t": "t44", "r": 0.562}, {"g": "pro_Short", "id": "1PmfZVr_WjP1RwEK72D-nJ2qAyVFGATRo", "n": "الحمل", "t": "t45", "r": 0.562}, {"g": "pro_Short", "id": "1U4xX5VLN-SgVXtzB6J3wpVl6epCBkqAe", "n": "المعلومة 2", "t": "t46", "r": 0.562}, {"g": "pro_Short", "id": "1TZ3pR6oeGCswNaW5OW2dUz5dweGi20OS", "n": "المعلومة 3", "t": "t47", "r": 0.562}, {"g": "pro_Short", "id": "1jWAuNKr7cBO0MmZLu6wX5y4-lLJLbwz1", "n": "المعلومة 4", "t": "t48", "r": 0.562}, {"g": "pro_Short", "id": "1sICr6AqcyEaV0_l8PJ3gi2Zyw5KSfFpK", "n": "المعلومة 5", "t": "t49", "r": 0.562}, {"g": "pro_Short", "id": "1GOBrmrY3XH9VTVEmQmsUqQ2_X6e4JfQq", "n": "تسليمات الدمام", "t": "t50", "r": 0.562}, {"g": "pro_Short", "id": "1zja4-RM5DwgsZjIC3bjvqkWTX7t8XUOK", "n": "تسليمات جده", "t": "t51", "r": 0.562}, {"g": "pro_Short", "id": "144QxBy-UJR5SxK-BfajvGsFZJBfbQRtW", "n": "معلومة 1", "t": "t52", "r": 0.562}, {"g": "pro_Short", "id": "1qhMThUT1YXdZ_KH1HfZLNeWZjMYNyV24", "n": "souqcnc", "t": "t53", "r": 0.562}, {"g": "ai_ads", "id": "197c04o3Vv7mGOcCqJ13_56mMEgQHt37z", "n": "الاكاديمية السعودية الامريكية", "t": "t54", "r": 1.773}, {"g": "ai_ads", "id": "1i1SEQ-OPB0Sg-y-sEvdg3Vxlyv21K07a", "n": "الحواجب", "t": "t55", "r": 1.765}, {"g": "ai_ads", "id": "14Oqky9Zebs1MPFtdEDjfNG_d4ZTJXR-i", "n": "الروج", "t": null, "r": 0}, {"g": "ai_ads", "id": "1BbIEATUDGb4lCetgYqZ-i8oQPa8G55Ol", "n": "الصابونة", "t": null, "r": 0}, {"g": "ai_ads", "id": "1_-YXb80aqm4LPZwmg0oSgpwX713RInhB", "n": "الفارمي", "t": "t58", "r": 0.562}, {"g": "ai_ads", "id": "1kPYT2Lyw5RpP7LQDwEO3q3OYzezHff-q", "n": "الكريم", "t": null, "r": 0}, {"g": "ai_ads", "id": "1r77raJq8dPVeZ6pW-esbg8jrdAqkJ_E3", "n": "المنتج", "t": "t60", "r": 1.773}, {"g": "ai_ads", "id": "1R7i3VPy9nuhrV9NXmI2H1OSwCi5RFbQ1", "n": "النجيلة الصناعية", "t": "t61", "r": 1.765}, {"g": "ai_ads", "id": "1PG7wgOPjCvcyqfidvFsmx7OskRQzjkPo", "n": "Abaya Hoor", "t": "t62", "r": 1.773}, {"g": "ai_ads", "id": "1dij77l5o2GN7KiMyojBH9vtzL82kPj7Z", "n": "AL-RADWA TRADING CO", "t": "t63", "r": 1.773}, {"g": "ai_ads", "id": "1OiNrWE_AXhueD9_efTwatqnTgqKwggAE", "n": "Baraka Travel", "t": "t64", "r": 1.773}, {"g": "ai_ads", "id": "1YV6iLqchcO1QNlgl8X7pGNDiooar-KeQ", "n": "cafm way", "t": "t65", "r": 0.558}, {"g": "ai_ads", "id": "1kj2aYiqD-_jj6ZARL889-XCXrFTpIhP1", "n": "EleganceDryclean 1983", "t": "t66", "r": 1.773}, {"g": "ai_ads", "id": "17RoxFc1JPJgEi6n4Wu_gN3BFf72Areb9", "n": "Ethmar", "t": "t67", "r": 1.773}, {"g": "ai_ads", "id": "1OyTzyV_YgpDBQ1ZKIGVRTOxyfATC-TNk", "n": "Giggles Premium", "t": "t68", "r": 1.773}, {"g": "ai_ads", "id": "10-ll0AIjjXUL20X6vMem1tXjj1j8BJnb", "n": "IN DRIVE Ramadan", "t": "t69", "r": 1.773}, {"g": "ai_ads", "id": "1s4DjgpYyKis4RQSAOkZvy3JNXQL1BeRs", "n": "In DRIVE", "t": "t70", "r": 1.765}, {"g": "ai_ads", "id": "1bbFgZUHr-by369gdlFGKD9PUl31Z7CbH", "n": "Indstrz عندما يلتقي المونتاج بال AI", "t": "t71", "r": 1.773}, {"g": "ai_ads", "id": "1B6oSFWiQsJZqAU6PlA7WAjrOXvdSt0sh", "n": "Khalid school", "t": "t72", "r": 0.562}, {"g": "ai_ads", "id": "1jS0At4XWnyZBVI-rAGuqw_WQxEYskRTL", "n": "MSA", "t": "t73", "r": 1.773}, {"g": "ai_ads", "id": "1BPPpqYJITWzfOPq0nGE4S011Kk-v1Stg", "n": "VAN", "t": "t74", "r": 1.773}, {"g": "ai_ads", "id": "10lkJ7fAS3KOyM4Z7TqQG-H4-jKHkTXPc", "n": "YOYOSO Hair Treatment", "t": "t75", "r": 1.773}, {"g": "ai_songs", "id": "1TH6IrqPg-db_W5yhMHXyUhGiuW-bSXtr", "n": "الاكاديمية السعودية الامريكية الاغنية", "t": null, "r": 0}, {"g": "ai_songs", "id": "1NHs4XMAAtQU1g0jyVHePXgvYrFnPmjMa", "n": "Koubasy الاغنية", "t": "t77", "r": 1.773}, {"g": "ai_anim", "id": "1PZx9StqkIkKBF1PLG3Rr-ZGiS208hoJc", "n": "الكتاب الالكتروني للتعليم", "t": "t78", "r": 1.765}, {"g": "ai_anim", "id": "16CxFMTUzn5do5dkQaQiss0VGwUhixDXD", "n": "النيل للتجارة الدولىة", "t": "t79", "r": 1.773}, {"g": "ai_anim", "id": "1eVZ2giFK5TR5eJ37dXRrPA8MibBaeTVc", "n": "النيل للتجارة الدولىة2 ", "t": "t80", "r": 1.765}, {"g": "ai_anim", "id": "1lrpf-lS_nXFtuW1OCY68cdnN4kLX46kX", "n": "Critical Home Care", "t": "t81", "r": 1.773}, {"g": "ai_anim", "id": "1CTFaKcX8L-cAWgngY1sSSv9k4V5m9A9N", "n": "Enablix", "t": "t82", "r": 1.773}, {"g": "ai_anim", "id": "1k8rbLP7XXJQMkpAltfJ4ht4iSxPTrywP", "n": "HZPC", "t": "t83", "r": 0.562}, {"g": "ai_anim", "id": "1Ba0uIBuoQrK8-npTSFGBWgC-JixngXdg", "n": "Kill your isects", "t": "t84", "r": 1.765}, {"g": "ai_anim", "id": "14kXOQKQOqikX1acgtgOgPIe2EZfoDAZH", "n": "Metropolitan 2", "t": "t85", "r": 1.773}, {"g": "ai_anim", "id": "1i2oGDEe2rzWaoVAXcG7FAYePmLEHSCqP", "n": "Metropolitan 3", "t": "t86", "r": 1.773}, {"g": "ai_anim", "id": "1Izzy8SiRoY6vbPr4k-5tms7SGg_cR_hY", "n": "Metropolitan 4", "t": "t87", "r": 1.773}, {"g": "ai_anim", "id": "1nSCp1MCbyIQotYima-F9cfw856dqs9Mf", "n": "Metropolitan", "t": "t88", "r": 1.773}, {"g": "ai_anim", "id": "1mJUK6FmEXsD9WwUyoRdjhrhbBFWtJnh_", "n": "Smart Balance 7", "t": "t89", "r": 0.562}, {"g": "ai_anim", "id": "1xw9iLyCwgA3ywFFscNjjEWjb784TXswy", "n": "Smart Balance 8", "t": "t90", "r": 0.562}, {"g": "ai_anim", "id": "1gBXLu6hF2PouD5982h0jD-pBTWi5XfUG", "n": "Smart Balance 9", "t": "t91", "r": 0.562}, {"g": "ai_anim", "id": "1P7iW8yCfSa36PmJ002sWGBTGDb7uM1HQ", "n": "Smart Balance", "t": "t92", "r": 0.562}, {"g": "ai_companies", "id": "1rQN2E-mkd0tRkHJll8K2uAup1LWcKN3A", "n": "أبو داوود", "t": "t93", "r": 1.773}, {"g": "ai_companies", "id": "1cqvMxdENzhBhJrMRp4krz9A14goKwnGV", "n": "الامارات", "t": "t94", "r": 0.562}, {"g": "ai_companies", "id": "1Roaj_Er1LV37w-Mcxcuj_x8RcprT55Q3", "n": "التسليمات مجمعة", "t": "t95", "r": 0.562}, {"g": "ai_companies", "id": "1SWTEzvduzfkkC2516sL2Hhhk2AU0Ob10", "n": "الماكينة راوتر سي ان سي الخصم", "t": "t96", "r": 0.562}, {"g": "ai_companies", "id": "18um7gHQ-NoLEo21IaLXbuhYHlfmXHYIh", "n": "تسليمات السعودية", "t": "t97", "r": 0.562}, {"g": "ai_companies", "id": "1zrdglBkK-37WuEHpwe0m9eU_A3rXfHln", "n": "فرع الامارات", "t": "t98", "r": 0.562}, {"g": "ai_companies", "id": "1ok2Srn9Uhd4JYufatvW8SQ_GcU9zk3IF", "n": "فرع الرياض", "t": "t99", "r": 0.562}, {"g": "ai_companies", "id": "1k1TFRqrb0u_vRIEiQ53Aum8-v1usIk2c", "n": "فوانيس رمضان السعودية", "t": "t100", "r": 0.562}, {"g": "ai_companies", "id": "1lF0XswYTG-slwP4wyec7SCVkFw_vAa5u", "n": "كافية روقان", "t": "t101", "r": 1.773}, {"g": "ai_companies", "id": "1nVKo1JNn1C-4Qt44Q61hJiDZ5HDRSDFq", "n": "ماكينة الليزر البايظة", "t": "t102", "r": 0.562}, {"g": "ai_companies", "id": "1bCNLDl12KEfXLYUpF4hJ0ypKnawPApS5", "n": "DME", "t": "t103", "r": 1.773}, {"g": "ai_companies", "id": "1_TRYgHRS4khs0Xa6WT61W_9kdWbnFFRf", "n": "EDGEDesign", "t": null, "r": 0}, {"g": "ai_companies", "id": "12qrH6B7cznzRmhkPlFl1D2qUDzXwUUeL", "n": "Galaxy Pharma", "t": "t105", "r": 1.765}, {"g": "ai_companies", "id": "1oxUnP15Pm6O72_RU03TGV-Pv7SdmkI5-", "n": "KEVANO Seamless", "t": "t106", "r": 0.562}, {"g": "ai_companies", "id": "1FjEdU-2aGsBxs15JjqIb9Asc6QhoHqAf", "n": "KEVANO", "t": "t107", "r": 1.773}, {"g": "ai_companies", "id": "17gdWLUSVQ9DKhJZnKneO_YKvnNDu1E3M", "n": "second ad horus", "t": "t108", "r": 1.773}, {"g": "ai_companies", "id": "1tfbqb3n85KDuC66KLWX7Jmp41WqTbj97", "n": "Souq CNC", "t": "t109", "r": 0.562}, {"g": "ai_islamic_anim", "id": "1kHKQp4Qck2TqKK0sTNNKZpkpRP34QANc", "n": "اكاديمية اليقين للقراءن الكريم", "t": "t110", "r": 1.765}, {"g": "ai_islamic_anim", "id": "16xK2WKpXpUIozYABFmVjEHgeMGp3owyI", "n": "أكاديمية روضة الإيمان", "t": "t111", "r": 1.773}, {"g": "ai_islamic_real", "id": "14QrK3oQUYvO5qK0_6TW0iW5IDjaxWxWf", "n": "أكاديمية الحسنى", "t": "t112", "r": 1.765}], "sections": [{"part": "الذكاء الاصطناعي AI", "partNote": "أعمال بالذكاء الاصطناعي", "items": [{"key": "ai_islamic", "title": "الاسلاميات", "subs": [{"key": "ai_islamic_anim", "title": "الانيميشن"}, {"key": "ai_islamic_real", "title": "الحقيقي"}]}, {"key": "ai_ads", "title": "الاعلانات"}, {"key": "ai_songs", "title": "الاغاني"}, {"key": "ai_anim", "title": "الانيميشن"}, {"key": "ai_companies", "title": "الشركات"}]}, {"part": "المونتاج الاحترافي", "partNote": "مونتاج لشركات وعلامات تجارية", "items": [{"key": "pro_machines", "title": "ماكينات toplaser"}, {"key": "pro_LONG", "title": "LONG"}, {"key": "pro_Montag", "title": "Montag + AI"}, {"key": "pro_Short", "title": "Short"}]}]};
+const clips = DATA.clips;
+const sections = DATA.sections;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const drivePreview = (id) => `https://drive.google.com/file/d/${id}/preview`;
+const driveThumb = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w800`;
+const count = (key) => clips.filter((c) => c.g === key || c.g.startsWith(key + '_')).length;
+
+function tileHTML(c) {
+  const thumb = c.t
+    ? `<img src="photos/${c.t}.jpg" alt="${esc(c.n)}" loading="lazy">`
+    : `<img src="${driveThumb(c.id)}" alt="${esc(c.n)}" loading="lazy" onerror="this.outerHTML='<span class=&quot;modi-blank&quot;><span class=&quot;modi-mark&quot;>M</span></span>'">`;
+  return `<div class="modi-tile" data-id="${c.id}">
+    <span class="modi-thumb" role="button" tabindex="0" aria-label="تشغيل ${esc(c.n)}">
+      ${thumb}
+      <span class="modi-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span>
+    </span>
+    <span class="modi-name">${esc(c.n)}</span>
+  </div>`;
+}
+
+function gridHTML(list, limit) {
+  const more = list.length > limit
+    ? `<button type="button" class="modi-more" data-more>عرض كل الأعمال (${list.length})</button>` : '';
+  const shown = list.map((c, i) => ({ c, hidden: i >= limit }));
+  return `<div class="modi-gridwrap">
+    <div class="modi-grid">${shown.map(({ c, hidden }) => hidden ? tileHTML(c).replace('class="modi-tile"', 'class="modi-tile" hidden') : tileHTML(c)).join('')}</div>
+    ${more}
+  </div>`;
+}
+
+function blockHTML(s) {
+  const direct = clips.filter((c) => c.g === s.key);
+  const subs = (s.subs || []).map((sub) =>
+    `<div class="modi-sub"><h4 class="modi-h4">${esc(sub.title)} (${count(sub.key)})</h4>${gridHTML(clips.filter((c) => c.g === sub.key), 8)}</div>`).join('');
+  return `<section class="modi-block">
+    <h3 class="modi-h3"><span>${esc(s.title)}</span><span class="modi-count" dir="ltr">${count(s.key)}</span></h3>
+    ${direct.length ? gridHTML(direct, 8) : ''}
+    ${subs}
+  </section>`;
+}
+
+const phones = [{ show: '01220765248', tel: '+201220765248' }, { show: '01007778660', tel: '+201007778660' }];
+const ctaHTML = `<div class="modi-cta" dir="ltr">
+  ${phones.map((p) => `<a class="modi-btn" href="tel:${p.tel}">${p.show}</a>`).join('')}
+  <a class="modi-btn modi-btn-ghost" href="https://www.facebook.com/people/MODiesign/61590800747839/" target="_blank" rel="noopener noreferrer">Facebook page</a>
+</div>`;
+
+const app = document.getElementById('app');
+app.innerHTML = `
+  <div class="modi-hero">
+    <img class="modi-logo" src="photos/logo.jpg" alt="MODiesign logo">
+    <div class="modi-eyebrow" dir="ltr">AI-POWERED VIDEO EDITING &amp; DESIGN STUDIO</div>
+    <h1 class="modi-title" dir="ltr">MODiesign</h1>
+    <p class="modi-tag">نصمم أفكارك، نصنع تأثيرك</p>
+    <p class="modi-lead">بنحوّل فكرتك لفيديو وتصميم يشدّ العين ويخلّي براندك يتميّز، بالـAI ولمسة إبداع بشرية حقيقية.</p>
+    <div class="modi-motto" dir="ltr">Edit. Design. AI. Impact.</div>
+    ${ctaHTML}
+    <div class="modi-stats"><span><b>${clips.length}</b> عمل</span><span><b>${sections.reduce((n, p) => n + p.items.length, 0)}</b> تصنيفات</span></div>
+  </div>
+  ${sections.map((p) => `<div class="modi-part"><h2 class="modi-part-head">${esc(p.part)}</h2><p class="modi-part-note">${esc(p.partNote)}</p>${p.items.map(blockHTML).join('')}</div>`).join('')}
+  <div class="modi-contact">
+    <h2 class="modi-h2">جاهز تبدأ مشروعك؟</h2>
+    <p>ابعتلنا فكرتك أو لقطاتك الخام، ونرجعلك بتصور واضح لشكل الفيديو.</p>
+    ${ctaHTML}
+  </div>
+  <p class="modi-closing">اضغط على أي عمل للمشاهدة مباشرة هنا في الصفحة. الأقسام مرتبة زي مجلد أعمال MODiesign.</p>
+`;
+
+function playTile(tile) {
+  if (tile.dataset.loaded) return;
+  const thumb = tile.querySelector('.modi-thumb');
+  const c = clips.find((x) => x.id === tile.dataset.id);
+  if (!c || !thumb) return;
+  if (c.r) thumb.style.aspectRatio = String(c.r);
+  const f = document.createElement('iframe');
+  f.src = drivePreview(c.id);
+  f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+  f.allowFullscreen = true;
+  f.title = c.n;
+  thumb.classList.add('modi-playing');
+  const badge = thumb.querySelector('.modi-play');
+  if (badge) badge.style.display = 'none';
+  thumb.appendChild(f);
+  tile.dataset.loaded = '1';
+  f.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+function resetTile(tile) {
+  if (!tile.dataset.loaded) return;
+  const thumb = tile.querySelector('.modi-thumb');
+  thumb.querySelector('iframe')?.remove();
+  thumb.classList.remove('modi-playing');
+  thumb.style.aspectRatio = '';
+  const badge = thumb.querySelector('.modi-play');
+  if (badge) badge.style.display = '';
+  delete tile.dataset.loaded;
+}
+
+app.addEventListener('click', (e) => {
+  const more = e.target.closest('[data-more]');
+  if (more) {
+    if (!more.dataset.label) more.dataset.label = more.textContent;
+    const wrap = more.closest('.modi-gridwrap');
+    const tiles = [...wrap.querySelectorAll('.modi-tile[hidden]')];
+    if (tiles.length) { tiles.forEach((t) => t.removeAttribute('hidden')); more.textContent = 'عرض أقل'; }
+    else { [...wrap.querySelectorAll('.modi-tile')].slice(8).forEach((t) => { resetTile(t); t.setAttribute('hidden', ''); }); more.textContent = more.dataset.label; }
+    return;
+  }
+  const thumb = e.target.closest('.modi-thumb');
+  if (thumb) playTile(thumb.closest('.modi-tile'));
+});
+app.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    const thumb = e.target.closest('.modi-thumb');
+    if (thumb) { e.preventDefault(); playTile(thumb.closest('.modi-tile')); }
+  }
+});
+
+// test hook: ?play=<driveId> auto-loads one player
+const q = new URLSearchParams(location.search).get('play');
+if (q) { const t = document.querySelector(`.modi-tile[data-id="${q}"]`); if (t) { t.removeAttribute('hidden'); playTile(t); } }
+</script>
+</body>
+</html>
