@@ -44,11 +44,11 @@ button, a { font-family: inherit; }
 .modi-blank { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(100% 80% at 80% 0%, #1d4fd8, #06143f); }
 .modi-mark { font-size: 40px; font-weight: 700; color: rgba(255,255,255,.9); }
 .modi-play { position: absolute; inset-inline-end: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; background: rgba(6,20,63,.78); color: #fff; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-.modi-thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #000; }
-.modi-thumb.modi-playing { cursor: default; }
-.modi-tile.modi-tile-playing { grid-column: 1 / -1; }
-.modi-tile.modi-tile-playing .modi-thumb { max-height: 70vh; }
-.modi-close { position: absolute; top: 8px; inset-inline-start: 8px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(6,20,63,.78); color: #fff; font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.modi-thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: transparent; opacity: 0; transition: opacity .25s; z-index: 1; }
+.modi-thumb iframe.modi-frame-on { opacity: 1; background: #000; }
+.modi-close { position: absolute; top: 8px; inset-inline-start: 8px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(6,20,63,.78); color: #fff; font-size: 16px; line-height: 1; display: none; align-items: center; justify-content: center; cursor: pointer; }
+.modi-thumb.modi-has-player .modi-close { display: flex; }
+.modi-thumb.modi-has-player .modi-play { display: none; }
 .modi-name { display: block; margin-top: 8px; font-size: 13px; line-height: 18px; font-weight: 600; overflow-wrap: anywhere; text-align: start; }
 .modi-more { margin-top: 14px; width: 100%; min-height: 44px; border-radius: 12px; border: 1px solid var(--hairline); background: #fff; color: #0b2a8a; font-weight: 600; font-size: 14px; cursor: pointer; }
 .modi-more:hover { background: #f1f4ff; }
@@ -130,48 +130,60 @@ app.innerHTML = `
     <p>ابعتلنا فكرتك أو لقطاتك الخام، ونرجعلك بتصور واضح لشكل الفيديو.</p>
     ${ctaHTML}
   </div>
-  <p class="modi-closing">اضغط على أي عمل للمشاهدة مباشرة هنا في الصفحة. الأقسام مرتبة زي مجلد أعمال MODiesign.</p>
+  <p class="modi-closing">اضغط ▶ على أي عمل واتفرج عليه في مكانه، من غير ما تسيب الصفحة. الأقسام مرتبة زي مجلد أعمال MODiesign.</p>
 `;
 
-function playTile(tile) {
-  if (tile.dataset.loaded) return;
+// One-tap in-card playback: the Drive player iframe sits on top of the thumbnail,
+// lazy-loaded as tiles approach the viewport, so the first tap on a visible card
+// lands on Drive's own play control. sandbox blocks the player escaping to a
+// Drive page/app on real mobile browsers.
+function mountPlayer(tile) {
   const thumb = tile.querySelector('.modi-thumb');
+  if (!thumb || thumb.querySelector('iframe')) return;
   const c = clips.find((x) => x.id === tile.dataset.id);
-  if (!c || !thumb) return;
-  if (c.r) thumb.style.aspectRatio = String(c.r);
+  if (!c) return;
   const f = document.createElement('iframe');
   f.src = drivePreview(c.id);
+  f.loading = 'lazy';
+  f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation-mode');
   f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
   f.allowFullscreen = true;
   f.title = c.n;
-  thumb.classList.add('modi-playing');
-  tile.classList.add('modi-tile-playing');
-  const badge = thumb.querySelector('.modi-play');
-  if (badge) badge.style.display = 'none';
-  const close = document.createElement('button');
-  close.type = 'button';
-  close.className = 'modi-close';
-  close.setAttribute('aria-label', 'إغلاق المشغل');
-  close.textContent = '✕';
-  close.addEventListener('click', (e) => { e.stopPropagation(); resetTile(tile); });
-  thumb.appendChild(close);
+  f.addEventListener('load', () => {
+    // show the player only once Drive's UI is actually up
+    setTimeout(() => { f.classList.add('modi-frame-on'); thumb.classList.add('modi-has-player'); }, 1200);
+  });
   thumb.appendChild(f);
-  tile.dataset.loaded = '1';
-  tile.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
 function resetTile(tile) {
-  if (!tile.dataset.loaded) return;
   const thumb = tile.querySelector('.modi-thumb');
+  if (!thumb) return;
   thumb.querySelector('iframe')?.remove();
-  thumb.querySelector('.modi-close')?.remove();
-  thumb.classList.remove('modi-playing');
-  tile.classList.remove('modi-tile-playing');
-  thumb.style.aspectRatio = '';
-  const badge = thumb.querySelector('.modi-play');
-  if (badge) badge.style.display = '';
-  delete tile.dataset.loaded;
+  thumb.classList.remove('modi-has-player');
 }
+
+// mount players for tiles near the viewport; drop far-away ones to protect phone memory
+const io = new IntersectionObserver((entries) => {
+  for (const en of entries) {
+    const tile = en.target;
+    if (en.isIntersecting) mountPlayer(tile);
+    else resetTile(tile);
+  }
+}, { rootMargin: '150% 0px' });
+document.querySelectorAll('.modi-tile').forEach((t) => {
+  const thumb = t.querySelector('.modi-thumb');
+  if (thumb) {
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'modi-close';
+    close.setAttribute('aria-label', 'إغلاق المشغل');
+    close.textContent = '✕';
+    close.addEventListener('click', (e) => { e.stopPropagation(); resetTile(t); });
+    thumb.appendChild(close);
+  }
+  io.observe(t);
+});
 
 app.addEventListener('click', (e) => {
   const more = e.target.closest('[data-more]');
@@ -183,19 +195,11 @@ app.addEventListener('click', (e) => {
     else { [...wrap.querySelectorAll('.modi-tile')].slice(8).forEach((t) => { resetTile(t); t.setAttribute('hidden', ''); }); more.textContent = more.dataset.label; }
     return;
   }
-  const thumb = e.target.closest('.modi-thumb');
-  if (thumb) playTile(thumb.closest('.modi-tile'));
-});
-app.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' || e.key === ' ') {
-    const thumb = e.target.closest('.modi-thumb');
-    if (thumb) { e.preventDefault(); playTile(thumb.closest('.modi-tile')); }
-  }
 });
 
-// test hook: ?play=<driveId> auto-loads one player
+// test hook: ?play=<driveId> scrolls one tile into view
 const q = new URLSearchParams(location.search).get('play');
-if (q) { const t = document.querySelector(`.modi-tile[data-id="${q}"]`); if (t) { t.removeAttribute('hidden'); playTile(t); } }
+if (q) { const t = document.querySelector(`.modi-tile[data-id="${q}"]`); if (t) { t.removeAttribute('hidden'); t.scrollIntoView({ block: 'center' }); } }
 </script>
 </body>
 </html>
