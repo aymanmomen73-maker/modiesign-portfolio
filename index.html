@@ -46,6 +46,9 @@ button, a { font-family: inherit; }
 .modi-play { position: absolute; inset-inline-end: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; background: rgba(6,20,63,.78); color: #fff; display: flex; align-items: center; justify-content: center; pointer-events: none; }
 .modi-thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #000; }
 .modi-thumb.modi-playing { cursor: default; }
+.modi-tile.modi-tile-playing { grid-column: 1 / -1; }
+.modi-tile.modi-tile-playing .modi-thumb { max-height: 70vh; }
+.modi-close { position: absolute; top: 8px; inset-inline-start: 8px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(6,20,63,.78); color: #fff; font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .modi-name { display: block; margin-top: 8px; font-size: 13px; line-height: 18px; font-weight: 600; overflow-wrap: anywhere; text-align: start; }
 .modi-more { margin-top: 14px; width: 100%; min-height: 44px; border-radius: 12px; border: 1px solid var(--hairline); background: #fff; color: #0b2a8a; font-weight: 600; font-size: 14px; cursor: pointer; }
 .modi-more:hover { background: #f1f4ff; }
@@ -142,18 +145,28 @@ function playTile(tile) {
   f.allowFullscreen = true;
   f.title = c.n;
   thumb.classList.add('modi-playing');
+  tile.classList.add('modi-tile-playing');
   const badge = thumb.querySelector('.modi-play');
   if (badge) badge.style.display = 'none';
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'modi-close';
+  close.setAttribute('aria-label', 'إغلاق المشغل');
+  close.textContent = '✕';
+  close.addEventListener('click', (e) => { e.stopPropagation(); resetTile(tile); });
+  thumb.appendChild(close);
   thumb.appendChild(f);
   tile.dataset.loaded = '1';
-  f.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  tile.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
 function resetTile(tile) {
   if (!tile.dataset.loaded) return;
   const thumb = tile.querySelector('.modi-thumb');
   thumb.querySelector('iframe')?.remove();
+  thumb.querySelector('.modi-close')?.remove();
   thumb.classList.remove('modi-playing');
+  tile.classList.remove('modi-tile-playing');
   thumb.style.aspectRatio = '';
   const badge = thumb.querySelector('.modi-play');
   if (badge) badge.style.display = '';
