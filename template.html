@@ -39,7 +39,12 @@ button, a { font-family: inherit; }
 /* tiles */
 .modi-tile { display: block; text-decoration: none; color: var(--ink); }
 .modi-thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0b1b4d; }
-.modi-thumb video.modi-video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #000; z-index: 1; object-fit: contain; }
+.modi-thumb video.modi-video, .modi-thumb iframe.modi-video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #000; z-index: 1; object-fit: contain; }
+.modi-thumb img.modi-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 1; }
+.modi-play { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; width: 100%; border: 0; background: rgba(6,20,63,.18); cursor: pointer; padding: 0; }
+.modi-play::before { content: ''; position: absolute; width: 64px; height: 64px; border-radius: 50%; background: rgba(11,27,77,.88); }
+.modi-play::after { content: ''; position: relative; border-style: solid; border-width: 14px 0 14px 24px; border-color: transparent transparent transparent #fff; margin-inline-start: 6px; }
+.modi-play:hover::before { background: #0b2a8a; }
 .modi-fallback { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; background: rgba(6,20,63,.92); color: #fff; font-size: 14px; line-height: 24px; font-weight: 600; text-decoration: underline; }
 .modi-diag { display: block; margin-top: 10px; font-size: 10px; line-height: 14px; font-weight: 400; opacity: .55; text-decoration: none; direction: ltr; }
 .modi-name { display: block; margin-top: 8px; font-size: 13px; line-height: 18px; font-weight: 600; overflow-wrap: anywhere; text-align: start; }
@@ -66,8 +71,18 @@ const driveThumb = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w800`
 const count = (key) => clips.filter((c) => c.g === key || c.g.startsWith(key + '_')).length;
 
 function tileHTML(c) {
-  const poster = c.t ? ` poster="photos/${c.t}.jpg"` : '';
   const ratio = (typeof c.r === 'number' && c.r > 0.2 && c.r < 4) ? c.r : 16 / 9;
+  if (c.y) {
+    const img = c.t ? `photos/${c.t}.jpg` : `https://i.ytimg.com/vi/${c.y}/hqdefault.jpg`;
+    return `<div class="modi-tile" data-id="${c.id}" data-yt="${c.y}">
+    <span class="modi-thumb" style="aspect-ratio: ${ratio}">
+      <img class="modi-poster" loading="lazy" src="${img}" alt="">
+      <button class="modi-play" type="button" aria-label="تشغيل"></button>
+    </span>
+    <span class="modi-name">${esc(c.n)}</span>
+  </div>`;
+  }
+  const poster = c.t ? ` poster="photos/${c.t}.jpg"` : '';
   return `<div class="modi-tile" data-id="${c.id}">
     <span class="modi-thumb" style="aspect-ratio: ${ratio}">
       <video class="modi-video" controls playsinline webkit-playsinline preload="none"${poster} src="${driveStream(c.id)}"></video>
@@ -157,6 +172,20 @@ document.querySelectorAll('video.modi-video').forEach((v) => {
 });
 
 app.addEventListener('click', (e) => {
+  const yt = e.target.closest('.modi-tile[data-yt] .modi-play, .modi-tile[data-yt] .modi-poster');
+  if (yt) {
+    const tile = yt.closest('.modi-tile');
+    const thumb = tile.querySelector('.modi-thumb');
+    if (thumb && !thumb.querySelector('iframe')) {
+      const f = document.createElement('iframe');
+      f.className = 'modi-video';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + tile.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      thumb.replaceChildren(f);
+    }
+    return;
+  }
   const more = e.target.closest('[data-more]');
   if (more) {
     if (!more.dataset.label) more.dataset.label = more.textContent;

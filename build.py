@@ -3,7 +3,11 @@ import json, re, html
 src = open('/downloads/modi-fix/src/data.ts', encoding='utf-8').read()
 m = re.search(r'export const clips: Clip\[\] = (\[.*?\])\.map', src, re.S)
 arr = json.loads(m.group(1))
-clips = [{'g': c['g'], 'id': c['id'], 'n': c['n'], 't': c.get('_t'), 'r': c.get('r') or 0} for c in arr]
+import os
+ytmap = {}
+if os.path.exists('/downloads/modi-site/youtube-ids.json'):
+    ytmap = json.load(open('/downloads/modi-site/youtube-ids.json', encoding='utf-8'))
+clips = [{'g': c['g'], 'id': c['id'], 'n': c['n'], 't': c.get('_t'), 'r': c.get('r') or 0, 'y': ytmap.get(c['id']) or ''} for c in arr]
 
 sections = [
   {'part': 'الذكاء الاصطناعي AI', 'partNote': 'أعمال بالذكاء الاصطناعي', 'items': [
