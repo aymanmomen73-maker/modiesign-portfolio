@@ -3,678 +3,904 @@
   "n": "Top-Laser-Cabin",
   "g": "pro_machines",
   "yt": "A5NcQKEpNMA",
-  "status": "done"
+  "status": "done",
+  "bytes": 9777041,
+  "dur": 26.0
  },
  "1c_PTrEVNq3TK7clKLaN9Sf1F3dQt-nEU": {
   "n": "Top-Laser-CNCRouter-v1",
   "g": "pro_machines",
   "yt": "YJs6PflO-Zc",
-  "status": "done"
+  "status": "done",
+  "bytes": 4915927,
+  "dur": 26.0
  },
  "198PVlJeF-1r10Qz6gwpAdETtkdyTMQpi": {
   "n": "Top-Laser-CO2-v2",
   "g": "pro_machines",
   "yt": "UlL6nYWMpKs",
-  "status": "done"
+  "status": "done",
+  "bytes": 10260367,
+  "dur": 26.0
  },
  "1y8fT4RBQ9mOJrHxf2vvvgc6Td1HLjsAB": {
   "n": "Top-Laser-CutPlotter-v1",
   "g": "pro_machines",
   "yt": "I91ZLiL_HOE",
-  "status": "done"
+  "status": "done",
+  "bytes": 4546444,
+  "dur": 26.0
  },
  "1X6VhKZiq2Nhzcme1kuyEPNrufQgiUHdJ": {
   "n": "Top-Laser-DTFPrinter-v1",
   "g": "pro_machines",
   "yt": "8XFJ8x-HiFw",
-  "status": "done"
+  "status": "done",
+  "bytes": 4877776,
+  "dur": 26.0
  },
  "1pVpbEQzp8oBD1GcVp1ab8cedP5QWBQGm": {
   "n": "Top-Laser-EdgeBanding-v1",
   "g": "pro_machines",
   "yt": "hzyGpR517kw",
-  "status": "done"
+  "status": "done",
+  "bytes": 4907131,
+  "dur": 26.0
  },
  "1rxXn3ELZgo2ouHKrExG7CnriIwIICPm7": {
   "n": "Top-Laser-FiberCut-v1",
   "g": "pro_machines",
   "yt": "-GjqYn-yZus",
-  "status": "done"
+  "status": "done",
+  "bytes": 13002250,
+  "dur": 26.0
  },
  "1iQk-kHGcO6sDpcmKcuQHmGv_L3wk4KQc": {
   "n": "Top-Laser-GalvoCO2-v1",
   "g": "pro_machines",
   "yt": "WgTecGAKi8M",
-  "status": "done"
+  "status": "done",
+  "bytes": 9359377,
+  "dur": 26.0
  },
  "13d_nleM1tkb4smEP4X_PKwRX0LJWqwXm": {
   "n": "Top-Laser-GantryPlasma-v1",
   "g": "pro_machines",
   "yt": "QqCkWf482Cc",
-  "status": "done"
+  "status": "done",
+  "bytes": 5050458,
+  "dur": 26.0
  },
  "1372rak9_nMGoyQOiJyGOM-FHAvSAENLz": {
   "n": "Top-Laser-HeatPress-v1",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 4891957,
+  "dur": 26.0
  },
  "1VGHeAdwnLnOdUvLpVHHyuCb3ESR8xg8u": {
   "n": "Top-Laser-HydraulicPressBrake-v1",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 5095292,
+  "dur": 26.0
  },
  "1O9B9PSoDR2PlsSbnrrL-NM_ih7jwUprn": {
   "n": "Top-Laser-HydraulicShear-v1",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 5127440,
+  "dur": 26.0
  },
  "1J91l5RFJvblNRim8xCGGOVdX26jz3ti5": {
   "n": "Top-Laser-JewelryWelder-v1",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 4907069,
+  "dur": 26.0
  },
  "1JNo0l_qFGzwAqCFfDwy3hBe-DeSvUIxS": {
   "n": "Top-Laser-KnifeCutter-v1",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 5078587,
+  "dur": 26.0
  },
  "1BGVmu9tJIWuq_IkKIfZsu34hAHNbvjx5": {
   "n": "Top-Laser-LetterBending-v1",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 5059007,
+  "dur": 26.0
  },
  "1WXnzKTe9SCy5TklIvRMFrwKabDOFh3MH": {
   "n": "Top-Laser-LetterWelder-v2",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 5086225,
+  "dur": 26.0
  },
  "1xZzrMEvI37C4n1AfH-Ktk4fS_eHl-ksg": {
   "n": "Top-Laser-Marker-v1",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 8898546,
+  "dur": 26.0
  },
  "1wVyj-7o7pYZGZbwfVxMmDXXfF5dJlF45": {
   "n": "Top-Laser-MOPA-v1",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 4769359,
+  "dur": 26.0
  },
  "1VvhHkz7w8KWW2MUVwYwGhgm3UyBNhKDO": {
   "n": "Top-Laser-OrbitalPipeWelder-v1",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 5283019,
+  "dur": 26.0
  },
  "1evitBiPg1pbHKNjwkivVEn_YI1cUD_YB": {
   "n": "Top-Laser-PanelSaw-v1",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 4788836,
+  "dur": 26.0
  },
  "1_1ZTKzwz-qwOrBT3S2S_jA7TY5YK68KJ": {
   "n": "Top-Laser-Part22-LGK-v2",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 6504422,
+  "dur": 26.0
  },
  "1zf99ENJNsKzqqUNxspHnEQKNk1zh-lDM": {
   "n": "Top-Laser-Part23-THC-v1",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 5342540,
+  "dur": 26.0
  },
  "1kLP-FMymW2wn6iNnxKXYkE_dNHiy7cLo": {
   "n": "Top-Laser-Plasma-1530",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 10659292,
+  "dur": 26.0
  },
  "1JjgTh_VY88c3ATxyQ2lVIF7Dggl_wFkW": {
   "n": "Top-Laser-PortableFiber-v1",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 4781205,
+  "dur": 26.0
  },
  "1CEXQN04vHILDwBtMj7xCOdbB4w5fy5a6": {
   "n": "Top-Laser-PortablePlasma-v1",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 4765176,
+  "dur": 26.0
  },
  "1AhM3Ly4y6W6vTFRwpZjINYjpUFJf3sNU": {
   "n": "Top-Laser-RollPrinter-v2",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 5696245,
+  "dur": 26.0
  },
  "1gtSaxIgjcn2kiI7rhPg45qxZkWd-ARrU": {
   "n": "Top-Laser-UVFiber-v1",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 4731812,
+  "dur": 26.0
  },
  "1WMfqjODGx6lgZwFrdtljAr4fuyvkB3Na": {
   "n": "Top-Laser-VacuumPress-v1",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 5083803,
+  "dur": 26.0
  },
  "1m7rSMwcPhtA4oSosdgmCmVlFjeEfcJKM": {
   "n": "Top-Laser-Welder4in1-v1",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 11134610,
+  "dur": 26.0
  },
  "1h3fS0JlGiPCndEKV3DT5fRtjJ5NEo15V": {
   "n": "TopLaser-Website-Showcase-HD-3D",
   "g": "pro_machines",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 11368113,
+  "dur": 34.0
  },
  "1RK-BlhzTC9tHoAl3i5xErXZF9eNI3--y": {
   "n": "أزاى اخلي الكلب كا يشدش",
   "g": "pro_LONG",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 1321507005,
+  "dur": 1011.242667
  },
  "1B-CvnomFj8PQU-xzlkukrRKeSmu8QzCE": {
   "n": "التواصل مع الكلب",
   "g": "pro_LONG",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 785206821,
+  "dur": 608.256
  },
  "1t6oCa1XCaLG4a72B_IpY_wpI4_R4Vcm4": {
   "n": "الكلب بيشوف في الضلمة",
   "g": "pro_LONG",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 238348385,
+  "dur": 93.397333
  },
  "1KVAJOYsUiHPF8nSDftvArRgfdYeYfn0J": {
   "n": "المسابقة",
   "g": "pro_LONG",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 121352692,
+  "dur": 94.741333
  },
  "1CGDcGstx1aarbl751ZYVROgmBDM8WeY5": {
   "n": "اتعلمت ايه",
   "g": "pro_Montag",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 117855238,
+  "dur": 93.674667
  },
  "1zpYvEN6gAT96rHJ64tjUQjpLumiwkAbG": {
   "n": "اعلان البنط",
   "g": "pro_Montag",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 8795859,
+  "dur": 31.36
  },
  "1js62Rox6YTlhszcBwle68WHByijaVUJI": {
   "n": "تسليمات الدمام",
   "g": "pro_Montag",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 106101467,
+  "dur": 82.453333
  },
  "1KCWLaQPLCKTRlVw6TXimn_reMxjyFNmL": {
   "n": "تسليمات السعودية",
   "g": "pro_Montag",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 101757551,
+  "dur": 78.869333
  },
  "12TIzjZjCYpR0E6t1c99J6qBlZ7ffvlcp": {
   "n": "فرع الرياض",
   "g": "pro_Montag",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 104351916,
+  "dur": 81.002667
  },
  "1-1CUfrrEMsJ16InpJ-k81t8AlfNlbQLI": {
   "n": "Hssein El hajj Ai",
   "g": "pro_Montag",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 59332399,
+  "dur": 31.402667
  },
  "1d-cTAW1rJk93kOPtSeoTTOwGZcueDvPm": {
   "n": "Hssein Kanso Ai ..",
   "g": "pro_Montag",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 8098571,
+  "dur": 21.134
  },
  "10FgQZQLra2RJtGzuqaGyLK9WfG4owvwK": {
   "n": "Hssein Kanso Ai",
   "g": "pro_Montag",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 53023477,
+  "dur": 21.12
  },
  "1COB2R3-oK8ab_tbib6oLxOQdI9ccaCXP": {
   "n": "Nadim Ai..",
   "g": "pro_Montag",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 5918811,
+  "dur": 21.8
  },
  "1WawWuCPUPZOTymbgvT9q3AOjKyCbuahd": {
   "n": "Nadim Ai",
   "g": "pro_Montag",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 40753028,
+  "dur": 21.802667
  },
  "1Wk5RlllatCJ5uoxdwlF4q-zAZw15KVnL": {
   "n": "الحمل - خليجي",
   "g": "pro_Short",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 105116120,
+  "dur": 81.493333
  },
  "1PmfZVr_WjP1RwEK72D-nJ2qAyVFGATRo": {
   "n": "الحمل",
   "g": "pro_Short",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 62653400,
+  "dur": 48.533333
  },
  "1U4xX5VLN-SgVXtzB6J3wpVl6epCBkqAe": {
   "n": "المعلومة 2",
   "g": "pro_Short",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 27063091,
+  "dur": 10.901333
  },
  "1TZ3pR6oeGCswNaW5OW2dUz5dweGi20OS": {
   "n": "المعلومة 3",
   "g": "pro_Short",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 64921714,
+  "dur": 26.026667
  },
  "1jWAuNKr7cBO0MmZLu6wX5y4-lLJLbwz1": {
   "n": "المعلومة 4",
   "g": "pro_Short",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 91477895,
+  "dur": 35.498667
  },
  "1sICr6AqcyEaV0_l8PJ3gi2Zyw5KSfFpK": {
   "n": "المعلومة 5",
   "g": "pro_Short",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 56899031,
+  "dur": 22.336
  },
  "1GOBrmrY3XH9VTVEmQmsUqQ2_X6e4JfQq": {
   "n": "تسليمات الدمام",
   "g": "pro_Short",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 108692727,
+  "dur": 84.650667
  },
  "1zja4-RM5DwgsZjIC3bjvqkWTX7t8XUOK": {
   "n": "تسليمات جده",
   "g": "pro_Short",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 101757543,
+  "dur": 78.869333
  },
  "144QxBy-UJR5SxK-BfajvGsFZJBfbQRtW": {
   "n": "معلومة 1",
   "g": "pro_Short",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 92777046,
+  "dur": 38.314667
  },
  "1qhMThUT1YXdZ_KH1HfZLNeWZjMYNyV24": {
   "n": "souqcnc",
   "g": "pro_Short",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 33632378,
+  "dur": 26.624
  },
  "197c04o3Vv7mGOcCqJ13_56mMEgQHt37z": {
   "n": "الاكاديمية السعودية الامريكية",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 115652597,
+  "dur": 30.101333
  },
  "1i1SEQ-OPB0Sg-y-sEvdg3Vxlyv21K07a": {
   "n": "الحواجب",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 42832594,
+  "dur": 35.2
  },
  "14Oqky9Zebs1MPFtdEDjfNG_d4ZTJXR-i": {
   "n": "الروج",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 58207841,
+  "dur": 32.618667
  },
  "1BbIEATUDGb4lCetgYqZ-i8oQPa8G55Ol": {
   "n": "الصابونة",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 121048817,
+  "dur": 32.021333
  },
  "1_-YXb80aqm4LPZwmg0oSgpwX713RInhB": {
   "n": "الفارمي",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 55032924,
+  "dur": 21.781333
  },
  "1kPYT2Lyw5RpP7LQDwEO3q3OYzezHff-q": {
   "n": "الكريم",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 45005301,
+  "dur": 35.904
  },
  "1r77raJq8dPVeZ6pW-esbg8jrdAqkJ_E3": {
   "n": "المنتج",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 51111286,
+  "dur": 40.704
  },
  "1R7i3VPy9nuhrV9NXmI2H1OSwCi5RFbQ1": {
   "n": "النجيلة الصناعية",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 106505483,
+  "dur": 44.245333
  },
  "1PG7wgOPjCvcyqfidvFsmx7OskRQzjkPo": {
   "n": "Abaya Hoor",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 180610121,
+  "dur": 48.469333
  },
  "1dij77l5o2GN7KiMyojBH9vtzL82kPj7Z": {
   "n": "AL-RADWA TRADING CO",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 143639403,
+  "dur": 57.365333
  },
  "1OiNrWE_AXhueD9_efTwatqnTgqKwggAE": {
   "n": "Baraka Travel",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 376425381,
+  "dur": 103.36
  },
  "1YV6iLqchcO1QNlgl8X7pGNDiooar-KeQ": {
   "n": "cafm way",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 71567218,
+  "dur": 31.296
  },
  "1kj2aYiqD-_jj6ZARL889-XCXrFTpIhP1": {
   "n": "EleganceDryclean 1983",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 89287814,
+  "dur": 35.157333
  },
  "17RoxFc1JPJgEi6n4Wu_gN3BFf72Areb9": {
   "n": "Ethmar",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 217285676,
+  "dur": 57.408
  },
  "1OyTzyV_YgpDBQ1ZKIGVRTOxyfATC-TNk": {
   "n": "Giggles Premium",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 256914563,
+  "dur": 72.533333
  },
  "10-ll0AIjjXUL20X6vMem1tXjj1j8BJnb": {
   "n": "IN DRIVE Ramadan",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 103529792,
+  "dur": 40.704
  },
  "1s4DjgpYyKis4RQSAOkZvy3JNXQL1BeRs": {
   "n": "In DRIVE",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 190787647,
+  "dur": 77.44
  },
  "1bbFgZUHr-by369gdlFGKD9PUl31Z7CbH": {
   "n": "Indstrz عندما يلتقي المونتاج بال AI",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 253324575,
+  "dur": 100.032
  },
  "1B6oSFWiQsJZqAU6PlA7WAjrOXvdSt0sh": {
   "n": "Khalid school",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 98734948,
+  "dur": 77.482667
  },
  "1jS0At4XWnyZBVI-rAGuqw_WQxEYskRTL": {
   "n": "MSA",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 239564775,
+  "dur": 125.696
  },
  "1BPPpqYJITWzfOPq0nGE4S011Kk-v1Stg": {
   "n": "VAN",
   "g": "ai_ads",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 261271912,
+  "dur": 25.984
  },
  "10lkJ7fAS3KOyM4Z7TqQG-H4-jKHkTXPc": {
   "n": "YOYOSO Hair Treatment",
   "g": "ai_ads",
   "yt": "A5LZMH8MUx4",
-  "status": "done"
+  "status": "done",
+  "bytes": 283897701,
+  "dur": 76.16
  },
  "1TH6IrqPg-db_W5yhMHXyUhGiuW-bSXtr": {
   "n": "الاكاديمية السعودية الامريكية الاغنية",
   "g": "ai_songs",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 151045459,
+  "dur": 59.456
  },
  "1NHs4XMAAtQU1g0jyVHePXgvYrFnPmjMa": {
   "n": "Koubasy الاغنية",
   "g": "ai_songs",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 227025004,
+  "dur": 89.152
  },
  "1PZx9StqkIkKBF1PLG3Rr-ZGiS208hoJc": {
   "n": "الكتاب الالكتروني للتعليم",
   "g": "ai_anim",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 260618938,
+  "dur": 102.357333
  },
  "16CxFMTUzn5do5dkQaQiss0VGwUhixDXD": {
   "n": "النيل للتجارة الدولىة",
   "g": "ai_anim",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 147108451,
+  "dur": 58.282667
  },
  "1eVZ2giFK5TR5eJ37dXRrPA8MibBaeTVc": {
   "n": "النيل للتجارة الدولىة2 ",
   "g": "ai_anim",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 94626764,
+  "dur": 37.226667
  },
  "1lrpf-lS_nXFtuW1OCY68cdnN4kLX46kX": {
   "n": "Critical Home Care",
   "g": "ai_anim",
   "yt": "eTEyI99Gp4o",
-  "status": "done"
+  "status": "done",
+  "bytes": 214258709,
+  "dur": 83.861333
  },
  "1CTFaKcX8L-cAWgngY1sSSv9k4V5m9A9N": {
   "n": "Enablix",
   "g": "ai_anim",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 172432154,
+  "dur": 69.568
  },
  "1k8rbLP7XXJQMkpAltfJ4ht4iSxPTrywP": {
   "n": "HZPC",
   "g": "ai_anim",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 114061133,
+  "dur": 44.693333
  },
  "1Ba0uIBuoQrK8-npTSFGBWgC-JixngXdg": {
   "n": "Kill your isects",
   "g": "ai_anim",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 146773228,
+  "dur": 57.749333
  },
  "14kXOQKQOqikX1acgtgOgPIe2EZfoDAZH": {
   "n": "Metropolitan 2",
   "g": "ai_anim",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 83335023,
+  "dur": 32.490667
  },
  "1i2oGDEe2rzWaoVAXcG7FAYePmLEHSCqP": {
   "n": "Metropolitan 3",
   "g": "ai_anim",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 72010095,
+  "dur": 28.202667
  },
  "1Izzy8SiRoY6vbPr4k-5tms7SGg_cR_hY": {
   "n": "Metropolitan 4",
   "g": "ai_anim",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 85767854,
+  "dur": 33.408
  },
  "1nSCp1MCbyIQotYima-F9cfw856dqs9Mf": {
   "n": "Metropolitan",
   "g": "ai_anim",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 181495565,
+  "dur": 70.442667
  },
  "1mJUK6FmEXsD9WwUyoRdjhrhbBFWtJnh_": {
   "n": "Smart Balance 7",
   "g": "ai_anim",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 113429659,
+  "dur": 30.037333
  },
  "1xw9iLyCwgA3ywFFscNjjEWjb784TXswy": {
   "n": "Smart Balance 8",
   "g": "ai_anim",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 123296457,
+  "dur": 32.576
  },
  "1gBXLu6hF2PouD5982h0jD-pBTWi5XfUG": {
   "n": "Smart Balance 9",
   "g": "ai_anim",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 38100419,
+  "dur": 29.162667
  },
  "1P7iW8yCfSa36PmJ002sWGBTGDb7uM1HQ": {
   "n": "Smart Balance",
   "g": "ai_anim",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 76492415,
+  "dur": 30.037333
  },
  "1rQN2E-mkd0tRkHJll8K2uAup1LWcKN3A": {
   "n": "أبو داوود",
   "g": "ai_companies",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 238032830,
+  "dur": 93.333333
  },
  "1cqvMxdENzhBhJrMRp4krz9A14goKwnGV": {
   "n": "الامارات",
   "g": "ai_companies",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 108393014,
+  "dur": 57.173333
  },
  "1Roaj_Er1LV37w-Mcxcuj_x8RcprT55Q3": {
   "n": "التسليمات مجمعة",
   "g": "ai_companies",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 160329636,
+  "dur": 84.138667
  },
  "1SWTEzvduzfkkC2516sL2Hhhk2AU0Ob10": {
   "n": "الماكينة راوتر سي ان سي الخصم",
   "g": "ai_companies",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 45968348,
+  "dur": 18.026667
  },
  "18um7gHQ-NoLEo21IaLXbuhYHlfmXHYIh": {
   "n": "تسليمات السعودية",
   "g": "ai_companies",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 101757551,
+  "dur": 78.869333
  },
  "1zrdglBkK-37WuEHpwe0m9eU_A3rXfHln": {
   "n": "فرع الامارات",
   "g": "ai_companies",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 97902515,
+  "dur": 38.165333
  },
  "1ok2Srn9Uhd4JYufatvW8SQ_GcU9zk3IF": {
   "n": "فرع الرياض",
   "g": "ai_companies",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 96976063,
+  "dur": 75.541333
  },
  "1k1TFRqrb0u_vRIEiQ53Aum8-v1usIk2c": {
   "n": "فوانيس رمضان السعودية",
   "g": "ai_companies",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 108970942,
+  "dur": 57.152
  },
  "1lF0XswYTG-slwP4wyec7SCVkFw_vAa5u": {
   "n": "كافية روقان",
   "g": "ai_companies",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 110371876,
+  "dur": 39.0
  },
  "1nVKo1JNn1C-4Qt44Q61hJiDZ5HDRSDFq": {
   "n": "ماكينة الليزر البايظة",
   "g": "ai_companies",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 38726677,
+  "dur": 20.416
  },
  "1bCNLDl12KEfXLYUpF4hJ0ypKnawPApS5": {
   "n": "DME",
   "g": "ai_companies",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 295339620,
+  "dur": 128.064
  },
  "1_TRYgHRS4khs0Xa6WT61W_9kdWbnFFRf": {
   "n": "EDGEDesign",
   "g": "ai_companies",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 80897281,
+  "dur": 62.869333
  },
  "12qrH6B7cznzRmhkPlFl1D2qUDzXwUUeL": {
   "n": "Galaxy Pharma",
   "g": "ai_companies",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 35264865,
+  "dur": 54.912
  },
  "1oxUnP15Pm6O72_RU03TGV-Pv7SdmkI5-": {
   "n": "KEVANO Seamless",
   "g": "ai_companies",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 106831126,
+  "dur": 83.861333
  },
  "1FjEdU-2aGsBxs15JjqIb9Asc6QhoHqAf": {
   "n": "KEVANO",
   "g": "ai_companies",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 225626938,
+  "dur": 172.714667
  },
  "17gdWLUSVQ9DKhJZnKneO_YKvnNDu1E3M": {
   "n": "second ad horus",
   "g": "ai_companies",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 207689676,
+  "dur": 62.0
  },
  "1tfbqb3n85KDuC66KLWX7Jmp41WqTbj97": {
   "n": "Souq CNC",
   "g": "ai_companies",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 58600389,
+  "dur": 45.141333
  },
  "1kHKQp4Qck2TqKK0sTNNKZpkpRP34QANc": {
   "n": "اكاديمية اليقين للقراءن الكريم",
   "g": "ai_islamic_anim",
   "yt": "nWG9JBdpfTU",
-  "status": "done"
+  "status": "done",
+  "bytes": 117167905,
+  "dur": 45.653333
  },
  "16xK2WKpXpUIozYABFmVjEHgeMGp3owyI": {
   "n": "أكاديمية روضة الإيمان",
   "g": "ai_islamic_anim",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 127327039,
+  "dur": 51.2
  },
  "14QrK3oQUYvO5qK0_6TW0iW5IDjaxWxWf": {
   "n": "أكاديمية الحسنى",
   "g": "ai_islamic_real",
   "yt": "",
-  "status": "pending"
+  "status": "pending",
+  "bytes": 148534010,
+  "dur": 58.56
  }
 }
