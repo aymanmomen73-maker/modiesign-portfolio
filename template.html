@@ -35,10 +35,10 @@ button, a { font-family: inherit; }
 .modi-count { font-size: 12px; font-weight: 600; color: #0b2a8a; background: #e8eeff; border-radius: 999px; padding: 2px 10px; }
 .modi-sub { margin-top: 16px; }
 .modi-h4 { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--ink2); }
-.modi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.modi-grid { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start; }
 /* tiles */
 .modi-tile { display: block; text-decoration: none; color: var(--ink); }
-.modi-thumb { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: #0b1b4d; cursor: pointer; }
+.modi-thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0b1b4d; cursor: pointer; }
 .modi-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
 .modi-tile:hover .modi-thumb img { transform: scale(1.04); }
 .modi-blank { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(100% 80% at 80% 0%, #1d4fd8, #06143f); }
@@ -46,7 +46,7 @@ button, a { font-family: inherit; }
 .modi-play { position: absolute; inset-inline-end: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; background: rgba(6,20,63,.78); color: #fff; display: flex; align-items: center; justify-content: center; pointer-events: none; }
 .modi-thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: transparent; opacity: 0; transition: opacity .25s; z-index: 1; }
 .modi-thumb iframe.modi-frame-on { opacity: 1; background: #000; }
-.modi-close { position: absolute; top: 8px; inset-inline-start: 8px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(6,20,63,.78); color: #fff; font-size: 16px; line-height: 1; display: none; align-items: center; justify-content: center; cursor: pointer; }
+.modi-close { position: absolute; top: 8px; left: 8px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(6,20,63,.78); color: #fff; font-size: 16px; line-height: 1; display: none; align-items: center; justify-content: center; cursor: pointer; }
 .modi-thumb.modi-has-player .modi-close { display: flex; }
 .modi-thumb.modi-has-player .modi-play { display: none; }
 .modi-name { display: block; margin-top: 8px; font-size: 13px; line-height: 18px; font-weight: 600; overflow-wrap: anywhere; text-align: start; }
@@ -57,8 +57,8 @@ button, a { font-family: inherit; }
 .modi-h2 { margin: 0 0 6px; font-size: 22px; color: #fff; }
 .modi-contact p { margin: 0; font-size: 14px; color: rgba(255,255,255,.85); }
 .modi-closing { margin-top: 18px; font-size: 13px; color: var(--ink2); text-align: center; line-height: 22px; }
-@media (min-width: 640px) { .modi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .modi-title { font-size: 60px; } .modi-hero { padding: 40px 32px 32px; } }
-@media (min-width: 960px) { .modi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .modi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .modi-title { font-size: 60px; } .modi-hero { padding: 40px 32px 32px; } }
+@media (min-width: 1000px) { .modi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -76,8 +76,9 @@ function tileHTML(c) {
   const thumb = c.t
     ? `<img src="photos/${c.t}.jpg" alt="${esc(c.n)}" loading="lazy">`
     : `<img src="${driveThumb(c.id)}" alt="${esc(c.n)}" loading="lazy" onerror="this.outerHTML='<span class=&quot;modi-blank&quot;><span class=&quot;modi-mark&quot;>M</span></span>'">`;
+  const ratio = (typeof c.r === 'number' && c.r > 0.2 && c.r < 4) ? c.r : 16 / 9;
   return `<div class="modi-tile" data-id="${c.id}">
-    <span class="modi-thumb" role="button" tabindex="0" aria-label="تشغيل ${esc(c.n)}">
+    <span class="modi-thumb" role="button" tabindex="0" aria-label="تشغيل ${esc(c.n)}" style="aspect-ratio: ${ratio}">
       ${thumb}
       <span class="modi-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span>
     </span>
