@@ -11,3 +11,11 @@ Daily run (max 5 uploads, UNLISTED, exact catalog title, no description; no new 
 6. Browser-verify inline playback on https://aymanmomen73-maker.github.io/modiesign-portfolio/ : click-at on the card (css pixels), list-frames shows youtube-nocookie embed, execute-js in the frame: video.currentTime advancing, not paused.
 Stop on any cap warning or verification/identity prompt (user chose to wait, never verify). Do not run 03:30 +/- 2h (news). Do not start if the channel worker holds the lease.
 Gotchas: Studio count of "Top Laser" clips are client work; mirrors only, no overlays. help-gate: read tools help for execute-js/upload-file/click-at before first use.
+
+## Ledger and quota facts (Nov 29 2026)
+- 18/113 done, 95 pending (batch-state.json). Next pending: Top-Laser-LetterWelder-v2 (1WXnzKTe9SCy5TklIvRMFrwKabDOFh3MH), Marker-v1, MOPA-v1, OrbitalPipeWelder-v1, then the rest in batch-state order.
+- Nov 28 ~20:01 EET: 5 uploads OK (HeatPress, HydraulicPressBrake, HydraulicShear, JewelryWelder, KnifeCutter). Nov 29 11:17 EET: LetterBending OK, then 2nd upload refused: Studio says the daily maximum number of uploads is reached; wait 24h or verify identity once. User chose wait, no verification.
+- The cap size and reset are NOT established (rolling window; the channel worker's news uploads share it). News/weather uploads take priority over migration. Start with 1 upload and stop at the first limit message. Do not retry the same day after a limit.
+- Do not schedule the run at 03:30 +/- 2h. Pick the window with main.
+- If a successful save returns no videoId (FAIL details with unlisted true), check the Studio list before retrying: never double upload.
+- Source of clips: Drive download link in prep.py, sizes checked against batch-state.json. Playback verification: click card (css pixels), list-frames, execute-js on the youtube-nocookie frame (currentTime advancing).
