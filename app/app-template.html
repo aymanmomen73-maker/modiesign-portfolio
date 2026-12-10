@@ -226,6 +226,7 @@ button { font-family: inherit; color: inherit; }
 .splash.pre .nm, .splash.pre .sub { opacity: 0; transform: translateY(12px); }
 .splash .nm { position: relative; font-size: 27px; font-weight: 700; letter-spacing: .01em; }
 .splash .sub { position: relative; margin-top: -8px; font-size: 9.5px; letter-spacing: .3em; color: #8fb2ff; font-weight: 600; }
+.splash.settled img.logo, .splash.settled .nm, .splash.settled .sub { transition: none; }
 .splash.out { animation: splashOut .42s ease forwards; }
 @keyframes halo { from { opacity: 0; transform: scale(.55); } 40% { opacity: 1; transform: scale(1); } to { opacity: .5; transform: scale(1.08); } }
 @keyframes splashOut { to { opacity: 0; transform: scale(1.06); visibility: hidden; } }
@@ -465,7 +466,9 @@ window.addEventListener('appinstalled', () => toast('تم تثبيت التطب�
     sp.classList.add('out');
     setTimeout(() => sp.remove(), 460);
   };
-  const hold = new URLSearchParams(location.search).get('splash') === 'hold';
+  const splashParam = new URLSearchParams(location.search).get('splash');
+  const hold = splashParam === 'hold' || splashParam === 'still';
+  if (splashParam === 'still') { sp.classList.add('settled'); sp.classList.remove('pre'); }
   const t = hold ? null : setTimeout(finish, 1850);
   sp.addEventListener('click', () => { if (t) clearTimeout(t); finish(); }, { once: true });
 })();
