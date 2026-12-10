@@ -28,7 +28,7 @@ for c in cat['clips']:
     if not y or y in dead:
         continue
     r = c.get('r') or 0
-    clips.append({'g': c['g'], 'n': c['n'], 'y': y, 't': c.get('t') or '', 'ar': r})
+    clips.append({'id': c['id'], 'g': c['g'], 'n': c['n'], 'y': y, 't': c.get('t') or '', 'ar': r})
 
 counts = {}
 for c in clips:
@@ -40,6 +40,13 @@ known = {g['key'] for g in groups}
 for k in counts:
     if k not in known:
         groups.append({'key': k, 'title': k, 'part': 'أعمال', 'count': counts[k]})
+
+order = []
+order_p = os.path.join(here, 'app-order.json')
+if os.path.exists(order_p):
+    order = json.load(open(order_p, encoding='utf-8')).get('order', [])
+rank = {k: i for i, k in enumerate(order)}
+clips.sort(key=lambda c: (rank.get(c['id'], len(order)),))
 
 data = {
     'clips': clips,
