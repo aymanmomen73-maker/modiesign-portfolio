@@ -302,9 +302,8 @@ function introHTML() {
     <h1>MODiesign</h1>
     <p>مونتاج احترافي وتصميم وأعمال بالذكاء الاصطناعي. اسحب لفوق وشوف الشغل كله فيديو ورا فيديو.</p>
     <div class="stats">
-      <div><b>${DATA.mapped}</b>فيديو</div>
+      <div><b>${DATA.mapped}</b>فيديو جاهز</div>
       <div><b>${DATA.groups.filter(g => g.count).length}</b>قسم</div>
-      <div><b>4K</b>جودة</div>
     </div>
     <div class="swipe">اسحب لفوق<span></span></div>
   </article>`;
@@ -414,6 +413,12 @@ renderFeed(DATA.clips);
 if (window.__observeCards) window.__observeCards();
 const hash = (location.hash || '').replace('#', '');
 if (views[hash]) go(hash);
+// deep link: ?start=N opens the feed at the Nth card (0 = intro, 1 = first work)
+const startN = parseInt(new URLSearchParams(location.search).get('start') || '0', 10);
+if (startN > 0) {
+  const cards = feed.querySelectorAll('.card');
+  if (cards[startN]) cards[startN].scrollIntoView({ block: 'start' });
+}
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }
