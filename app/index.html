@@ -210,22 +210,22 @@ button { font-family: inherit; color: inherit; }
 .splash .halo {
   position: absolute; width: 360px; height: 360px; border-radius: 50%;
   background: radial-gradient(circle, rgba(29,79,216,.55), rgba(29,79,216,0) 66%);
-  filter: blur(8px); animation: halo 1.9s ease-out both;
+  filter: blur(8px); animation: halo 1.9s ease-out backwards;
 }
 .splash img.logo {
   position: relative; width: 118px; height: 118px; border-radius: 30px; display: block;
   box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 26px 60px rgba(29,79,216,.55);
-  animation: pop .95s cubic-bezier(.2,.85,.2,1) both;
+  animation: pop .95s cubic-bezier(.2,.85,.2,1) backwards;
 }
-.splash .nm { position: relative; font-size: 27px; font-weight: 700; letter-spacing: .01em; opacity: 0; animation: rise .7s .42s ease-out both; }
-.splash .sub { position: relative; margin-top: -8px; font-size: 9.5px; letter-spacing: .3em; color: #8fb2ff; font-weight: 600; opacity: 0; animation: rise .7s .62s ease-out both; }
+.splash .nm { position: relative; font-size: 27px; font-weight: 700; letter-spacing: .01em; animation: rise .7s .42s ease-out backwards; }
+.splash .sub { position: relative; margin-top: -8px; font-size: 9.5px; letter-spacing: .3em; color: #8fb2ff; font-weight: 600; animation: rise .7s .62s ease-out backwards; }
 .splash.out { animation: splashOut .42s ease forwards; }
-@keyframes pop { 0% { opacity: 0; transform: scale(.72); } 55% { opacity: 1; transform: scale(1.05); } 100% { opacity: 1; transform: scale(1); } }
-@keyframes halo { 0% { opacity: 0; transform: scale(.55); } 40% { opacity: 1; transform: scale(1); } 100% { opacity: .5; transform: scale(1.08); } }
+@keyframes pop { from { opacity: 0; transform: scale(.72); } 55% { opacity: 1; transform: scale(1.05); } to { opacity: 1; transform: scale(1); } }
+@keyframes halo { from { opacity: 0; transform: scale(.55); } 40% { opacity: 1; transform: scale(1); } to { opacity: .5; transform: scale(1.08); } }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes splashOut { to { opacity: 0; transform: scale(1.06); visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) {
-  .splash img.logo, .splash .halo, .splash .nm, .splash .sub { animation-duration: .01s; animation-delay: 0s; opacity: 1; }
+  .splash img.logo, .splash .halo, .splash .nm, .splash .sub { animation: none; }
 }
 /* ---------- desktop ---------- */
 @media (min-width: 700px) {
