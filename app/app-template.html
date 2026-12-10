@@ -215,14 +215,19 @@ button { font-family: inherit; color: inherit; }
 .splash img.logo {
   position: relative; width: 118px; height: 118px; border-radius: 30px; display: block;
   box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 26px 60px rgba(29,79,216,.55);
-  animation: pop .95s cubic-bezier(.2,.85,.2,1) backwards;
 }
-.splash .nm { position: relative; font-size: 27px; font-weight: 700; letter-spacing: .01em; animation: rise .7s .42s ease-out backwards; }
-.splash .sub { position: relative; margin-top: -8px; font-size: 9.5px; letter-spacing: .3em; color: #8fb2ff; font-weight: 600; animation: rise .7s .62s ease-out backwards; }
+.splash img.logo, .splash .nm, .splash .sub {
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2,.85,.2,1);
+}
+.splash img.logo { transition-delay: 0s; }
+.splash .nm { transition-delay: .26s; }
+.splash .sub { transition-delay: .42s; }
+.splash.pre img.logo { opacity: 0; transform: scale(.7); }
+.splash.pre .nm, .splash.pre .sub { opacity: 0; transform: translateY(12px); }
+.splash .nm { position: relative; font-size: 27px; font-weight: 700; letter-spacing: .01em; }
+.splash .sub { position: relative; margin-top: -8px; font-size: 9.5px; letter-spacing: .3em; color: #8fb2ff; font-weight: 600; }
 .splash.out { animation: splashOut .42s ease forwards; }
-@keyframes pop { from { opacity: 0; transform: scale(.72); } 55% { opacity: 1; transform: scale(1.05); } to { opacity: 1; transform: scale(1); } }
 @keyframes halo { from { opacity: 0; transform: scale(.55); } 40% { opacity: 1; transform: scale(1); } to { opacity: .5; transform: scale(1.08); } }
-@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes splashOut { to { opacity: 0; transform: scale(1.06); visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) {
   .splash img.logo, .splash .halo, .splash .nm, .splash .sub { animation: none; }
@@ -237,7 +242,7 @@ button { font-family: inherit; color: inherit; }
 </head>
 <body>
 <div class="app" id="app">
-  <div class="splash" id="splash" role="presentation">
+  <div class="splash pre" id="splash" role="presentation">
     <span class="halo"></span>
     <img class="logo" src="../photos/logo.jpg" alt="MODiesign">
     <div class="nm">MODiesign</div>
@@ -452,14 +457,17 @@ window.addEventListener('appinstalled', () => toast('تم تثبيت التطب�
 (function () {
   const sp = document.getElementById('splash');
   if (!sp) return;
+  // reveal: the splash starts in its pre state, then transitions to the visible state
+  requestAnimationFrame(() => requestAnimationFrame(() => sp.classList.remove('pre')));
   let done = false;
   const finish = () => {
     if (done) return; done = true;
     sp.classList.add('out');
     setTimeout(() => sp.remove(), 460);
   };
-  const t = setTimeout(finish, 1750);
-  sp.addEventListener('click', () => { clearTimeout(t); finish(); }, { once: true });
+  const hold = new URLSearchParams(location.search).get('splash') === 'hold';
+  const t = hold ? null : setTimeout(finish, 1850);
+  sp.addEventListener('click', () => { if (t) clearTimeout(t); finish(); }, { once: true });
 })();
 
 /* ---------- boot ---------- */
