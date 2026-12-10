@@ -25,8 +25,10 @@ if os.path.exists(dead_p):
 clips = []
 for c in cat['clips']:
     y = yt.get(c['id']) or ''
-    if not y or y in dead:
+    if not y:
         continue
+    if y in dead:
+        y = ''  # removed from YouTube: play the Drive original inline instead
     r = c.get('r') or 0
     clips.append({'id': c['id'], 'g': c['g'], 'n': c['n'], 'y': y, 't': c.get('t') or '', 'ar': r})
 
