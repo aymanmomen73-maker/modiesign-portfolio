@@ -419,10 +419,16 @@ if (window.__observeCards) window.__observeCards();
 const hash = (location.hash || '').replace('#', '');
 if (views[hash]) go(hash);
 // deep link: ?start=N opens the feed at the Nth card (0 = intro, 1 = first work)
-const startN = parseInt(new URLSearchParams(location.search).get('start') || '0', 10);
+const params = new URLSearchParams(location.search);
+const startN = parseInt(params.get('start') || '0', 10);
 if (startN > 0) {
   const cards = feed.querySelectorAll('.card');
   if (cards[startN]) cards[startN].scrollIntoView({ block: 'start' });
+  // ?play=1 opens that work already playing (used for deep links)
+  if (params.get('play') === '1' && cards[startN]) {
+    const b = cards[startN].querySelector('.play');
+    if (b) setTimeout(() => b.click(), 300);
+  }
 }
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
