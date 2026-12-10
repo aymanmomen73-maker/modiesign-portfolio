@@ -82,10 +82,11 @@ function tileHTML(c) {
     <span class="modi-name">${esc(c.n)}</span>
   </div>`;
   }
-  const poster = c.t ? ` poster="photos/${c.t}.jpg"` : '';
-  return `<div class="modi-tile" data-id="${c.id}">
+  const poster = `photos/${c.t || 'logo'}.jpg`;
+  return `<div class="modi-tile" data-id="${c.id}" data-drive="${c.id}">
     <span class="modi-thumb" style="aspect-ratio: ${ratio}">
-      <video class="modi-video" controls playsinline webkit-playsinline preload="none"${poster} src="${driveStream(c.id)}"></video>
+      <img class="modi-poster" loading="lazy" src="${poster}" alt="">
+      <button class="modi-play" type="button" aria-label="تشغيل"></button>
     </span>
     <span class="modi-name">${esc(c.n)}</span>
   </div>`;
@@ -181,6 +182,20 @@ app.addEventListener('click', (e) => {
       f.className = 'modi-video';
       f.src = 'https://www.youtube-nocookie.com/embed/' + tile.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
       f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      thumb.replaceChildren(f);
+    }
+    return;
+  }
+  const dr = e.target.closest('.modi-tile[data-drive] .modi-play, .modi-tile[data-drive] .modi-poster');
+  if (dr) {
+    const tile = dr.closest('.modi-tile');
+    const thumb = tile.querySelector('.modi-thumb');
+    if (thumb && !thumb.querySelector('iframe')) {
+      const f = document.createElement('iframe');
+      f.className = 'modi-video';
+      f.src = 'https://drive.google.com/file/d/' + tile.dataset.drive + '/preview';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
       thumb.replaceChildren(f);
     }

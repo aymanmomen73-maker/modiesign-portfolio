@@ -335,7 +335,8 @@ function cardHTML(c) {
   const inner = c.y
     ? `<img class="poster" src="${poster}" alt="" loading="lazy" decoding="async">
       <button class="play" type="button" aria-label="تشغيل ${esc(c.n)}"><span class="ring"></span></button>`
-    : `<video class="drive" controls playsinline webkit-playsinline preload="metadata" poster="${poster}" src="https://drive.usercontent.google.com/download?id=${esc(c.id)}&export=download&confirm=t"></video>`;
+    : `<img class="poster" src="${poster}" alt="" loading="lazy" decoding="async">
+      <button class="play" type="button" aria-label="تشغيل ${esc(c.n)}"><span class="ring"></span></button>`;
   return `<article class="card${c.ar > 1 ? ' land' : ''}" data-yt="${esc(c.y)}" data-id="${esc(c.id)}" data-name="${esc(c.n)}"${bg}>
     <div class="stage">
       ${inner}
@@ -382,12 +383,15 @@ feed.addEventListener('click', (e) => {
   const btn = e.target.closest('.play');
   if (!btn) return;
   const card = btn.closest('.card');
-  const yt = card && card.dataset.yt;
-  if (!yt) return;
+  if (!card) return;
+  const yt = card.dataset.yt;
+  const drv = card.dataset.id;
   const stage = card.querySelector('.stage');
   stopFrame();
   const f = document.createElement('iframe');
-  f.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+  f.src = yt
+    ? 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0&playsinline=1&modestbranding=1'
+    : 'https://drive.google.com/file/d/' + drv + '/preview';
   f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
   f.allowFullscreen = true;
   f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
