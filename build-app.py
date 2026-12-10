@@ -28,7 +28,7 @@ for c in cat['clips']:
     if not y:
         continue
     if y in dead:
-        y = ''  # removed from YouTube: play the Drive original inline instead
+        continue  # removed from YouTube: keep it out of the app feed entirely
     r = c.get('r') or 0
     clips.append({'id': c['id'], 'g': c['g'], 'n': c['n'], 'y': y, 't': c.get('t') or '', 'ar': r})
 
