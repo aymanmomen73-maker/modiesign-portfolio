@@ -142,7 +142,9 @@ button { font-family: inherit; color: inherit; }
   box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 22px 50px rgba(29,79,216,.35); }
 .intro .eyebrow { font-size: 11px; letter-spacing: .22em; color: var(--accent); font-weight: 700; }
 .intro h1 { margin: 8px 0 6px; font-size: 40px; line-height: 1.02; letter-spacing: -.02em; }
-.intro p { margin: 0 auto; max-width: 300px; font-size: 14px; line-height: 1.75; color: var(--dim); }
+.intro .tag { margin: 6px auto 0; max-width: 320px; font-size: 19px; font-weight: 700; color: #fff; line-height: 1.5; }
+.intro .lead { margin: 8px auto 0; max-width: 320px; font-size: 13.5px; line-height: 1.85; color: var(--dim); }
+.intro .motto { margin-top: 14px; font-size: 11px; letter-spacing: .18em; color: var(--accent); font-weight: 700; }
 .intro .stats { display: flex; justify-content: center; gap: 26px; margin-top: 22px; }
 .intro .stats div { font-size: 11px; color: var(--dim); }
 .intro .stats b { display: block; font-size: 21px; color: var(--ink); }
@@ -199,6 +201,32 @@ button { font-family: inherit; color: inherit; }
   max-width: 84%; text-align: center; opacity: 0; pointer-events: none; transition: opacity .22s, transform .22s; z-index: 40;
 }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
+/* ---------- splash ---------- */
+.splash {
+  position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 20px; overflow: hidden;
+  background: radial-gradient(120% 70% at 50% 32%, #16387d 0%, #0a1533 46%, #05070d 100%);
+}
+.splash .halo {
+  position: absolute; width: 360px; height: 360px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(29,79,216,.55), rgba(29,79,216,0) 66%);
+  filter: blur(8px); animation: halo 1.9s ease-out both;
+}
+.splash img.logo {
+  position: relative; width: 118px; height: 118px; border-radius: 30px; display: block;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 26px 60px rgba(29,79,216,.55);
+  animation: pop .95s cubic-bezier(.2,.85,.2,1) both;
+}
+.splash .nm { position: relative; font-size: 27px; font-weight: 700; letter-spacing: .01em; opacity: 0; animation: rise .7s .42s ease-out both; }
+.splash .sub { position: relative; margin-top: -8px; font-size: 9.5px; letter-spacing: .3em; color: #8fb2ff; font-weight: 600; opacity: 0; animation: rise .7s .62s ease-out both; }
+.splash.out { animation: splashOut .42s ease forwards; }
+@keyframes pop { 0% { opacity: 0; transform: scale(.72); } 55% { opacity: 1; transform: scale(1.05); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes halo { 0% { opacity: 0; transform: scale(.55); } 40% { opacity: 1; transform: scale(1); } 100% { opacity: .5; transform: scale(1.08); } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes splashOut { to { opacity: 0; transform: scale(1.06); visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .splash img.logo, .splash .halo, .splash .nm, .splash .sub { animation-duration: .01s; animation-delay: 0s; opacity: 1; }
+}
 /* ---------- desktop ---------- */
 @media (min-width: 700px) {
   body { background: #03050a; display: flex; align-items: center; justify-content: center; }
@@ -209,6 +237,12 @@ button { font-family: inherit; color: inherit; }
 </head>
 <body>
 <div class="app" id="app">
+  <div class="splash" id="splash" role="presentation">
+    <span class="halo"></span>
+    <img class="logo" src="../photos/logo.jpg" alt="MODiesign">
+    <div class="nm">MODiesign</div>
+    <div class="sub">PORTFOLIO</div>
+  </div>
   <header class="topbar">
     <div class="brand">
       <img src="../photos/logo.jpg" alt="MODiesign">
@@ -303,9 +337,11 @@ function cardHTML(c) {
 function introHTML() {
   return `<article class="card intro">
     <img class="logo" src="../photos/logo.jpg" alt="MODiesign">
-    <div class="eyebrow">PORTFOLIO</div>
+    <div class="eyebrow" dir="ltr">AI-POWERED VIDEO EDITING &amp; DESIGN STUDIO</div>
     <h1>MODiesign</h1>
-    <p>مونتاج احترافي وتصميم وأعمال بالذكاء الاصطناعي. اسحب لفوق وشوف الشغل كله فيديو ورا فيديو.</p>
+    <p class="tag">نصمم أفكارك، نصنع تأثيرك</p>
+    <p class="lead">بنحوّل فكرتك لفيديو وتصميم يشدّ العين ويخلّي براندك يتميّز، بالـAI ولمسة إبداع حقيقية.</p>
+    <div class="motto" dir="ltr">Edit. Design. AI. Impact.</div>
     <div class="stats">
       <div><b>${DATA.mapped}</b>فيديو جاهز</div>
       <div><b>${DATA.groups.filter(g => g.count).length}</b>قسم</div>
@@ -411,6 +447,20 @@ document.getElementById('installBtn').addEventListener('click', async () => {
   toast(ios ? 'للتثبيت: اضغط زر المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية».' : 'للتثبيت: من قائمة المتصفح اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».', 6000);
 });
 window.addEventListener('appinstalled', () => toast('تم تثبيت التطبيق'));
+
+/* ---------- splash ---------- */
+(function () {
+  const sp = document.getElementById('splash');
+  if (!sp) return;
+  let done = false;
+  const finish = () => {
+    if (done) return; done = true;
+    sp.classList.add('out');
+    setTimeout(() => sp.remove(), 460);
+  };
+  const t = setTimeout(finish, 1750);
+  sp.addEventListener('click', () => { clearTimeout(t); finish(); }, { once: true });
+})();
 
 /* ---------- boot ---------- */
 renderSections();
