@@ -17,10 +17,15 @@ for part in cat.get('sections', []):
         else:
             groups.append({'key': item['key'], 'title': item['title'], 'part': part['part']})
 
+dead = set()
+dead_p = os.path.join(here, 'dead-ids.json')
+if os.path.exists(dead_p):
+    dead = set(json.load(open(dead_p, encoding='utf-8')).get('ids', []))
+
 clips = []
 for c in cat['clips']:
     y = yt.get(c['id']) or ''
-    if not y:
+    if not y or y in dead:
         continue
     r = c.get('r') or 0
     clips.append({'g': c['g'], 'n': c['n'], 'y': y, 't': c.get('t') or '', 'ar': r})
