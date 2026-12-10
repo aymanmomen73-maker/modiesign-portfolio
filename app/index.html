@@ -201,9 +201,9 @@ button { font-family: inherit; color: inherit; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 /* ---------- desktop ---------- */
 @media (min-width: 700px) {
-  body { background: #03050a; }
-  .app { box-shadow: 0 0 0 1px rgba(255,255,255,.07), 0 40px 120px rgba(0,0,0,.7); }
-  .stage { max-height: 72%; }
+  body { background: #03050a; display: flex; align-items: center; justify-content: center; }
+  .app { max-width: 392px; height: min(100dvh, 844px); border-radius: 22px; overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.07), 0 40px 120px rgba(0,0,0,.7); }
 }
 </style>
 </head>
